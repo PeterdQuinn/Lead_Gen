@@ -50,6 +50,9 @@ export default function ArticleLayout({
           Quinn <span className="text-[#C9A84C]">Consulting</span>
         </p>
         <p className="text-[#7B8AA6] text-xs uppercase tracking-[0.2em] mb-6">Mesa, Arizona</p>
+        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">
+          Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
+        </p>
         <p className="text-[#5E6E8A] text-xs max-w-2xl mx-auto leading-relaxed">
           For informational and educational purposes only. This content is not financial, tax, legal,
           or investment advice, and is not an offer or solicitation to buy any product. Indexed

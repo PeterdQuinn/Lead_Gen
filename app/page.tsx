@@ -250,6 +250,9 @@ export default function Home() {
               <span className="text-white font-medium">an independent insurance broker</span>, with access to multiple companies. I compare{' '}
               <span className="text-[#C9A84C] font-semibold">30+ carriers</span> to help you explore coverage around your priorities.
             </p>
+            <p className="text-[#A9B6CE] text-base md:text-lg leading-relaxed mb-4">
+              Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
+            </p>
             <p className="text-[#A9B6CE] text-base md:text-lg leading-relaxed">
               We start with your family, your existing coverage, and what you want to achieve. Then we talk through the options together.
             </p>
@@ -419,6 +422,9 @@ export default function Home() {
           <span>Wealth Strategy</span>
         </div>
         <p className="text-[#7B8AA6] text-xs mb-6">Licensed Independent Broker · Alliance Group</p>
+        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">
+          Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
+        </p>
         <div className="flex items-center justify-center gap-5 text-sm mb-6">
           <a
             href="https://www.instagram.com/quinn_wealth_consulting?utm_source=qr&stkn=N256aXYzMzAxamR3"
