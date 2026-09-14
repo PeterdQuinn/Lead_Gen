@@ -1,9 +1,11 @@
+import styles from '../interior.module.css'
+import SiteNav from '../../components/SiteNav'
 import type { Metadata } from 'next'
 import HighEarnerForm from '../../components/HighEarnerForm'
 import CalendlyEmbed from '../../components/CalendlyEmbed'
 import ClusterLinks from '../../components/seo/ClusterLinks'
 
-const CALENDLY_URL = 'https://calendly.com/peter-quinn-alliance/30min'
+import { CALENDLY_URL } from '../../lib/booking'
 const PDF_URL = '/documents/High_Earner_Wealth_Assessment.pdf'
 
 export const metadata: Metadata = {
@@ -84,46 +86,17 @@ function CheckMark() {
 
 export default function HighEarnerWealthAssessment() {
   return (
-    <main className="min-h-screen bg-[#0A1428] text-white font-sans overflow-hidden">
-      {/* subtle top glow */}
-      <div className="absolute top-0 left-0 right-0 h-[620px] bg-gradient-to-b from-[#C9A84C]/10 to-transparent pointer-events-none" />
-
-      {/* NAV */}
-      <nav className="relative flex items-center justify-between px-6 py-5 max-w-6xl mx-auto z-10">
-        <a href="/" className="flex flex-col">
-          <span className="font-display text-2xl tracking-wide leading-none">
-            Quinn <span className="text-[#C9A84C]">Consulting</span>
-          </span>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#7B8AA6] mt-1">
-            Private Wealth Strategy · Mesa, Arizona
-          </span>
-        </a>
-        <div className="flex items-center gap-5">
-          <a
-            href="/iul"
-            className="hidden sm:inline-block text-sm font-semibold text-[#A9B6CE] hover:text-[#E8C97A] transition-colors"
-          >
-            Resources
-          </a>
-          <a
-            href={CALENDLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-block bg-[#C9A84C] text-[#0A1428] font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-[#E8C97A] transition-all"
-          >
-            Book Strategy Session →
-          </a>
-        </div>
-      </nav>
+    <main className={`${styles.interior} ${styles.strategy}`}>
+      <SiteNav />
 
       {/* 1. HERO */}
-      <section className="relative max-w-4xl mx-auto px-6 pt-12 md:pt-16 pb-16 text-center z-10">
+      <section className={`${styles.hero} relative mx-auto text-center`}>
         <div className="inline-flex items-center gap-2 bg-[#C9A84C]/10 border border-[#C9A84C]/30 text-[#E8C97A] text-xs font-bold uppercase tracking-[0.18em] px-4 py-2 rounded-full mb-8">
-          Private · By Application · For Professionals Earning $150k+
+          Personal wealth strategy · For households earning $150k+
         </div>
 
         <h1 className="text-4xl md:text-6xl font-display leading-[1.06] tracking-wide mb-7">
-          Have You Outgrown <span className="text-[#C9A84C]">Traditional Retirement Planning?</span>
+          A clearer view of <span className="text-[#C9A84C]">your financial future.</span>
         </h1>
 
         <p className="text-lg md:text-xl text-[#A9B6CE] max-w-2xl mx-auto leading-relaxed mb-5">
@@ -140,15 +113,13 @@ export default function HighEarnerWealthAssessment() {
             href="#assessment"
             className="inline-block w-full sm:w-auto font-bold text-base md:text-lg px-8 md:px-10 py-4 md:py-5 rounded-xl bg-[#C9A84C] text-[#0A1428] hover:bg-[#E8C97A] shadow-2xl shadow-[#C9A84C]/30 transition-all active:scale-[0.98] text-center"
           >
-            Take The Assessment
+            Start your assessment
           </a>
           <a
-            href={CALENDLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#schedule"
             className="inline-block w-full sm:w-auto font-bold text-base md:text-lg px-8 md:px-10 py-4 md:py-5 rounded-xl bg-white/[0.04] border border-white/15 text-white hover:border-[#C9A84C]/50 hover:bg-white/[0.07] transition-all active:scale-[0.98] text-center"
           >
-            Book Strategy Session
+            Schedule a conversation
           </a>
         </div>
         <p className="text-sm text-[#7B8AA6] mt-5">
@@ -160,7 +131,7 @@ export default function HighEarnerWealthAssessment() {
       <section className="relative max-w-4xl mx-auto px-6 pb-4 z-10">
         <div className="border-y border-[#C9A84C]/25 py-7 text-center">
           <p className="font-display text-3xl md:text-4xl tracking-wide">
-            We Start With <span className="text-[#C9A84C]">Strategy</span>, Not Products.
+            Your priorities. <span className="text-[#C9A84C]">Our starting point.</span>
           </p>
         </div>
       </section>
@@ -306,7 +277,7 @@ export default function HighEarnerWealthAssessment() {
       </section>
 
       {/* 7. PREPARATION & SCHEDULING */}
-      <section className="relative max-w-5xl mx-auto px-6 py-16 z-10">
+      <section id="schedule" className="relative max-w-5xl mx-auto px-6 py-16 z-10">
         <div className="text-center mb-10">
           <span className="text-xs uppercase tracking-[0.25em] text-[#C9A84C] font-bold">Prepare &amp; Schedule</span>
           <h2 className="font-display text-4xl md:text-5xl tracking-wide mt-3">Ready For Your Strategy Session?</h2>
@@ -375,22 +346,20 @@ export default function HighEarnerWealthAssessment() {
       <section className="relative max-w-4xl mx-auto px-6 py-16 z-10">
         <div className="bg-white/[0.03] border border-[#C9A84C]/30 rounded-3xl p-9 md:p-16 text-center">
           <h2 className="font-display text-4xl md:text-6xl tracking-wide leading-[1.05] mb-8">
-            Ready To Understand <span className="text-[#C9A84C]">Where You Stand?</span>
+            Let’s plan <span className="text-[#C9A84C]">your next step.</span>
           </h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#assessment"
               className="inline-block w-full sm:w-auto font-bold text-base md:text-lg px-10 py-5 rounded-xl bg-[#C9A84C] text-[#0A1428] hover:bg-[#E8C97A] shadow-2xl shadow-[#C9A84C]/30 transition-all active:scale-[0.98] text-center"
             >
-              Take The Assessment
+              Start your assessment
             </a>
             <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#schedule"
               className="inline-block w-full sm:w-auto font-bold text-base md:text-lg px-10 py-5 rounded-xl bg-white/[0.04] border border-white/15 text-white hover:border-[#C9A84C]/50 hover:bg-white/[0.07] transition-all active:scale-[0.98] text-center"
             >
-              Schedule A Strategy Session
+              Schedule a conversation
             </a>
           </div>
         </div>

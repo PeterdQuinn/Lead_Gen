@@ -1,3 +1,6 @@
+import styles from '../interior.module.css'
+import SiteNav from '../../components/SiteNav'
+import ClusterLinks from '../../components/seo/ClusterLinks'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -7,7 +10,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen bg-[#061a12] text-white px-6 py-16 md:py-24">
+    <main className={`${styles.interior} ${styles.legal}`}>
+      <SiteNav />
       <article className="article max-w-3xl mx-auto">
         <a href="/" className="text-[#d6bd72] no-underline">← Quinn Consulting</a>
         <h1 className="mt-8">Privacy Policy</h1>
@@ -26,9 +30,10 @@ export default function PrivacyPolicyPage() {
         <h2>Your choices</h2>
         <p>You may request access, correction, or deletion of information you submitted, subject to legal and operational limits. To make a request, use the contact options on our website or schedule a consultation.</p>
         <h2>Contact</h2>
-        <p>Quinn Consulting is an independent insurance broker serving clients from Mesa, Arizona. Questions about this policy can be raised through our <a href="https://calendly.com/peter-quinn-alliance/30min">consultation booking page</a>.</p>
+        <p>Quinn Consulting is an independent insurance broker serving clients from Mesa, Arizona. Questions about this policy can be raised through our <a href="/#schedule">consultation booking page</a>.</p>
         <p>We may update this policy from time to time by posting a revised effective date on this page.</p>
       </article>
+      <footer><ClusterLinks /></footer>
     </main>
   )
 }

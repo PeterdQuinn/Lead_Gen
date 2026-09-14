@@ -1,26 +1,28 @@
-'use client'
-
-import { useEffect } from 'react'
-
-// Inline Calendly widget. Loads Calendly's embed script once and renders the
-// scheduling calendar directly in the page (no popup).
+// An iframe renders on every mount, including Next.js client navigation,
+// without depending on Calendly's one-time widget script scan.
 export default function CalendlyEmbed({ url }: { url: string }) {
-  useEffect(() => {
-    const existing = document.querySelector(
-      'script[src="https://assets.calendly.com/assets/external/widget.js"]',
-    )
-    if (existing) return
-    const script = document.createElement('script')
-    script.src = 'https://assets.calendly.com/assets/external/widget.js'
-    script.async = true
-    document.body.appendChild(script)
-  }, [])
+  const embedUrl = new URL(url)
+  embedUrl.searchParams.set('embed_type', 'Inline')
+  embedUrl.searchParams.set('hide_gdpr_banner', '1')
+  embedUrl.searchParams.set('background_color', 'fffdf8')
+  embedUrl.searchParams.set('text_color', '1b332a')
+  embedUrl.searchParams.set('primary_color', '91472d')
 
   return (
-    <div
-      className="calendly-inline-widget rounded-xl overflow-hidden bg-white"
-      data-url={`${url}?hide_gdpr_banner=1&background_color=ffffff&primary_color=c9a84c`}
-      style={{ minWidth: '280px', height: '640px' }}
-    />
+    <div>
+      <iframe
+        src={embedUrl.toString()}
+        title="Schedule a conversation with Peter Quinn"
+        width="100%"
+        height="760"
+        style={{ display: 'block', minWidth: 0, border: 0, borderRadius: 6, background: '#fffdf8' }}
+      />
+      <p style={{ marginTop: 16, textAlign: 'center', fontSize: 13 }}>
+        Prefer a separate window?{' '}
+        <a href={url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', textUnderlineOffset: 4 }}>
+          Open Calendly ↗
+        </a>
+      </p>
+    </div>
   )
 }

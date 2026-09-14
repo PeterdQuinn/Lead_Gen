@@ -1,3 +1,6 @@
+import styles from '../interior.module.css'
+import SiteNav from '../../components/SiteNav'
+import ClusterLinks from '../../components/seo/ClusterLinks'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -7,7 +10,8 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-[#061a12] text-white px-6 py-16 md:py-24">
+    <main className={`${styles.interior} ${styles.legal}`}>
+      <SiteNav />
       <article className="article max-w-3xl mx-auto">
         <a href="/" className="text-[#d6bd72] no-underline">← Quinn Consulting</a>
         <h1 className="mt-8">Terms &amp; Conditions</h1>
@@ -26,8 +30,9 @@ export default function TermsPage() {
         <h2>Limitation of liability</h2>
         <p>To the extent permitted by law, Quinn Consulting is not liable for indirect, incidental, or consequential losses arising from use of this website or reliance on its general content.</p>
         <h2>Contact</h2>
-        <p>Quinn Consulting is an independent insurance broker serving clients from Mesa, Arizona. Questions can be raised through our <a href="https://calendly.com/peter-quinn-alliance/30min">consultation booking page</a>.</p>
+        <p>Quinn Consulting is an independent insurance broker serving clients from Mesa, Arizona. Questions can be raised through our <a href="/#schedule">consultation booking page</a>.</p>
       </article>
+      <footer><ClusterLinks /></footer>
     </main>
   )
 }

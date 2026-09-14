@@ -1,11 +1,14 @@
 'use client'
 
 import Image from 'next/image'
+import SiteNav from '../components/SiteNav'
+import styles from './home.module.css'
 import SectionVideo from '../components/SectionVideo'
 import HighIncomeCTA from '../components/HighIncomeCTA'
 import ClusterLinks from '../components/seo/ClusterLinks'
 
-const CALENDLY_URL = 'https://calendly.com/peter-quinn-alliance/30min'
+import { CALENDLY_URL } from '../lib/booking'
+import CalendlyEmbed from '../components/CalendlyEmbed'
 
 function CtaButton({
   label,
@@ -23,22 +26,9 @@ function CtaButton({
       ? 'bg-[#0A1428] text-[#E8C97A] hover:bg-[#0E1E3A] shadow-xl'
       : 'bg-[#C9A84C] text-[#0A1428] hover:bg-[#E8C97A] shadow-2xl shadow-[#C9A84C]/30'
   return (
-    <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={`${base} ${styles} ${className}`}>
+    <a href="#schedule" className={`${base} ${styles} ${className}`}>
       {label}
     </a>
-  )
-}
-
-// Lightweight inline CTA placed after every content section so the
-// visitor never scrolls more than one section without a path to book.
-function SectionCta({ label, sub }: { label: string; sub?: string }) {
-  return (
-    <div className="text-center mt-10 md:mt-12">
-      {sub && (
-        <p className="text-[#A9B6CE] text-base md:text-lg max-w-xl mx-auto mb-5">{sub}</p>
-      )}
-      <CtaButton label={label} />
-    </div>
   )
 }
 
@@ -186,140 +176,62 @@ const products = [
   },
 ]
 
-const comparison = [
-  {
-    topic: 'Product Access',
-    captive: 'Locked into one company’s lineup',
-    quinn: 'Shops 30+ highly rated carriers',
-  },
-  {
-    topic: 'Living Benefits',
-    captive: 'Often not offered at all',
-    quinn: 'Living benefits built into every policy',
-  },
-  {
-    topic: 'Whose Side They’re On',
-    captive: 'Paid to push their company’s products',
-    quinn: 'Works for your goals, not the commission',
-  },
-]
-
 const objections = [
   {
-    q: 'Is it really free?',
-    a: 'Yes. There’s no cost to you, ever, for a consultation. Ever.',
+    q: 'Is there a consultation fee?',
+    a: 'There is no charge for the initial consultation.',
   },
   {
-    q: 'Will I get sold something?',
-    a: 'No. This is an education call. You decide if anything makes sense for you.',
+    q: 'What happens on the call?',
+    a: 'We discuss your goals, review your questions, and consider useful next steps. You decide whether to move forward.',
   },
   {
     q: 'How long does it take?',
-    a: '30 minutes. That’s it. Schedule it around your life.',
+    a: 'Plan for 30 minutes, at a time that works for you.',
   },
 ]
 
-function CheckMark() {
-  return (
-    <span className="w-6 h-6 rounded-md bg-[#C9A84C] text-[#0A1428] flex items-center justify-center flex-shrink-0">
-      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="20 6 9 17 4 12" />
-      </svg>
-    </span>
-  )
-}
-
-function XMark() {
-  return (
-    <span className="w-6 h-6 rounded-md bg-white/10 text-[#6E7E9A] flex items-center justify-center flex-shrink-0">
-      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M18 6L6 18M6 6l12 12" />
-      </svg>
-    </span>
-  )
-}
-
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0A1428] text-white font-sans overflow-hidden pb-24 md:pb-0">
+    <main className={`${styles.home} min-h-screen bg-[#0A1428] text-white font-sans overflow-hidden pb-24 md:pb-0`}>
       {/* gold glow top */}
       <div className="absolute top-0 left-0 right-0 h-[620px] bg-gradient-to-b from-[#C9A84C]/12 to-transparent pointer-events-none" />
 
       {/* NAV */}
-      <nav className="relative flex items-center justify-between px-6 py-5 max-w-6xl mx-auto z-10">
-        <div className="flex flex-col">
-          <span className="font-display text-2xl tracking-wide leading-none">
-            Quinn <span className="text-[#C9A84C]">Consulting</span>
-          </span>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#7B8AA6] mt-1">
-            Living Benefits · Mesa, Arizona
-          </span>
-        </div>
-        <div className="flex items-center gap-5">
-          <a
-            href="/high-income-strategy"
-            className="hidden sm:inline-block text-sm font-semibold text-[#A9B6CE] hover:text-[#E8C97A] transition-colors"
-          >
-            High Income Strategy
-          </a>
-          <a
-            href="/iul"
-            className="hidden md:inline-block text-sm font-semibold text-[#A9B6CE] hover:text-[#E8C97A] transition-colors"
-          >
-            Resources
-          </a>
-          <CtaButton label="Book Free Call →" className="hidden sm:inline-block !py-2.5 !px-5 !text-sm" />
-        </div>
-      </nav>
+      <SiteNav />
 
       {/* HERO */}
-      <section className="relative max-w-4xl mx-auto px-6 pt-10 md:pt-14 pb-20 text-center z-10">
+      <section className={`${styles.hero} relative max-w-4xl mx-auto px-6 pt-10 md:pt-14 pb-20 text-center z-10`}>
         <div className="inline-flex items-center gap-2 bg-[#C9A84C]/10 border border-[#C9A84C]/30 text-[#E8C97A] text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-8">
           <span className="w-2 h-2 bg-[#C9A84C] rounded-full animate-pulse" />
-          100% Free · No Obligation
+          Independent insurance · Personal guidance
         </div>
 
         <h1 className="text-4xl md:text-6xl font-display leading-[1.04] tracking-wide mb-7">
-          Did You Know Your Death Benefit Is Meant For You{' '}
-          <span className="text-[#C9A84C]">While You’re Alive?</span>
+          Protect what matters.{' '}
+          <span className="text-[#C9A84C]">Plan for what’s next.</span>
         </h1>
 
         <p className="text-lg md:text-2xl text-[#A9B6CE] max-w-2xl mx-auto leading-relaxed mb-10">
-          Most people think life insurance only pays when you die.
-          <span className="text-white font-semibold"> Every policy I build pays YOU at diagnosis</span>, cancer,
-          heart attack, stroke, and more.
+          Personal guidance on life insurance, living benefits, and wealth strategy.
+          Work directly with Peter Quinn to understand your options and choose your next step.
         </p>
 
-        <CtaButton label="Book Your FREE 30 Minute Call, No Cost, No Obligation" />
-        <p className="text-sm text-[#7B8AA6] mt-5">Takes 2 minutes to schedule · 100% free · No pitch.</p>
-      </section>
-
-      {/* URGENCY STRIP */}
-      <section className="relative z-10 -mt-6 mb-4">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="flex items-center gap-4 bg-[#C9A84C]/[0.07] border-y border-[#C9A84C]/25 md:rounded-2xl md:border px-6 py-5">
-            <span className="hidden sm:flex w-10 h-10 flex-shrink-0 rounded-full bg-[#C9A84C]/15 text-[#E8C97A] items-center justify-center">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-            </span>
-            <p className="text-[#D7E0F0] text-sm md:text-base leading-snug">
-              <span className="text-white font-semibold">Every day without the right coverage is a day your family is exposed.</span>{' '}
-              Book your free call today and find out exactly where you stand.
-            </p>
-          </div>
+        <div className={styles.heroActions}>
+          <CtaButton label="Schedule a conversation ↗" />
+          <a href="#living-benefits" className={styles.secondaryLink}>Explore living benefits ↓</a>
         </div>
+        <p className="text-sm text-[#7B8AA6] mt-5">A complimentary 30-minute conversation. No obligation.</p>
       </section>
 
       {/* WHO I AM */}
-      <section className="relative max-w-4xl mx-auto px-6 py-14 z-10">
+      <section className={`${styles.about} relative max-w-4xl mx-auto px-6 py-14 z-10`}>
         <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row gap-8 md:gap-10 items-center md:items-start">
           <div className="flex-shrink-0">
             <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden ring-2 ring-[#C9A84C]/40 shadow-2xl shadow-[#C9A84C]/10">
               <Image
                 src="/Peter.Quinn.png"
-                alt="Peter Quinn, Independent Insurance Broker"
+                alt="Peter Quinn. A personal approach."
                 fill
                 sizes="(min-width: 768px) 20rem, 16rem"
                 className="object-cover"
@@ -328,47 +240,71 @@ export default function Home() {
             </div>
           </div>
           <div className="text-center md:text-left">
-            <span className="text-xs uppercase tracking-[0.25em] text-[#C9A84C] font-bold">Who I Am</span>
+            <span className="text-xs uppercase tracking-[0.25em] text-[#C9A84C] font-bold">Meet your broker</span>
             <h2 className="font-display text-3xl md:text-4xl tracking-wide mt-3 mb-5">
-              Peter Quinn, Independent Insurance Broker
+              Peter Quinn. A personal approach.
             </h2>
             <p className="text-[#A9B6CE] text-base md:text-lg leading-relaxed mb-4">
               Based in <span className="text-white font-medium">Mesa, Arizona</span>, I work with the{' '}
               <span className="text-white font-medium">Alliance Group Living Benefits IMO</span>. I’m{' '}
-              <span className="text-white font-medium">not captive</span>, I’m not tied to a single company. I shop{' '}
-              <span className="text-[#C9A84C] font-semibold">30+ carriers</span> to find what’s right for the client, not
-              what pays the biggest commission.
+              <span className="text-white font-medium">an independent insurance broker</span>, with access to multiple companies. I compare{' '}
+              <span className="text-[#C9A84C] font-semibold">30+ carriers</span> to help you explore coverage around your priorities.
             </p>
             <p className="text-[#A9B6CE] text-base md:text-lg leading-relaxed">
-              One honest conversation can show you exactly what you’re missing.
+              We start with your family, your existing coverage, and what you want to achieve. Then we talk through the options together.
             </p>
           </div>
         </div>
 
         {/* Intro video, autoplays as it scrolls into view, tap for sound */}
         <SectionVideo />
+      </section>
 
-        <SectionCta label="See What You Qualify For, FREE" />
+      <section className={styles.pathways} aria-label="Find your next step">
+        <div className={styles.pathwayIntro}>
+          <span>START WITH WHAT MATTERS TO YOU</span>
+          <h2>Find your next step.</h2>
+        </div>
+        <div className={styles.pathwayGrid}>
+          <a href="#living-benefits">
+            <span>01 / PROTECT YOUR FAMILY</span>
+            <h3>Coverage for real life.</h3>
+            <p>Explore living benefits and protection for your family, home, and income.</p>
+            <strong>Explore protection ↓</strong>
+          </a>
+          <a href="/high-income-strategy">
+            <span>02 / PLAN YOUR NEXT CHAPTER</span>
+            <h3>Build your wealth strategy.</h3>
+            <p>Earning $150k+? Start with the High Income Strategy Assessment.</p>
+            <strong>Take the assessment →</strong>
+          </a>
+          <a href="/iul">
+            <span>03 / GET INFORMED</span>
+            <h3>Understand your options.</h3>
+            <p>Read the IUL guide, compare retirement options, and bring your questions.</p>
+            <strong>Browse the guides →</strong>
+          </a>
+        </div>
       </section>
 
       {/* HIGH INCOME DOORWAY, routes the right people into the dedicated funnel */}
-      <HighIncomeCTA />
+      <HighIncomeCTA className={styles.wealth} />
 
       {/* LIVING BENEFITS, green accents */}
-      <section className="relative max-w-5xl mx-auto px-6 py-16 z-10">
+      <section id="living-benefits" className={`${styles.benefits} relative max-w-5xl mx-auto px-6 py-16 z-10`}>
         <div className="absolute inset-x-0 top-0 h-[400px] bg-gradient-to-b from-[#22C55E]/8 to-transparent pointer-events-none rounded-3xl" />
         <div className="relative text-center mb-10">
           <span className="inline-flex items-center gap-2 bg-[#22C55E]/10 border border-[#22C55E]/30 text-[#4ADE80] text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-5">
             The Living Benefit
           </span>
           <h2 className="font-display text-4xl md:text-5xl tracking-wide mb-4">
-            Pays You <span className="text-[#4ADE80]">While You’re Still Alive</span>
+            Protection for <span className="text-[#4ADE80]">the life you’re living.</span>
           </h2>
           <p className="text-white text-lg md:text-xl font-semibold max-w-2xl mx-auto mb-2">
-            Your current policy probably pays nothing if you survive.
+            Understand the living benefits available with your coverage.
           </p>
           <p className="text-[#A9B6CE] text-lg max-w-2xl mx-auto">
-            Your policy doesn’t wait until you’re gone. It pays out the moment you’re diagnosed.
+            We’ll review how your policy works, what it includes, and where you may want additional protection.
           </p>
         </div>
 
@@ -386,29 +322,16 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <div className="relative">
-          <SectionCta label="Find Out If Your Policy Has Living Benefits, FREE Call" />
-        </div>
-      </section>
 
-      {/* CTA, repeated */}
-      <section className="relative max-w-4xl mx-auto px-6 py-14 z-10">
-        <div className="bg-gradient-to-br from-[#C9A84C] to-[#A88A38] rounded-3xl p-9 md:p-14 text-center shadow-2xl shadow-[#C9A84C]/20">
-          <p className="text-[#0A1428] text-xl md:text-2xl font-bold leading-snug max-w-2xl mx-auto mb-2">
-            It’s completely free to book and see what you qualify for.
-          </p>
-          <p className="text-[#1A2740] text-base md:text-lg font-medium mb-8">No pitch. No pressure. One honest conversation.</p>
-          <CtaButton label="Book My FREE 30 Minute Call" variant="dark" />
-        </div>
       </section>
 
       {/* PRODUCTS */}
-      <section className="relative max-w-6xl mx-auto px-6 py-16 z-10">
+      <section className={`${styles.products} relative max-w-6xl mx-auto px-6 py-16 z-10`}>
         <div className="text-center mb-12">
           <span className="text-xs uppercase tracking-[0.25em] text-[#C9A84C] font-bold">What I Offer</span>
-          <h2 className="font-display text-4xl md:text-5xl tracking-wide mt-3 mb-4">Protection For Every Situation</h2>
+          <h2 className="font-display text-4xl md:text-5xl tracking-wide mt-3 mb-4">Explore your coverage options.</h2>
           <p className="text-[#A9B6CE] text-lg max-w-2xl mx-auto">
-            From your first policy to a full wealth strategy, built around you, not a sales quota.
+            From your first policy to a broader strategy, start with the priorities that matter to you.
           </p>
         </div>
 
@@ -426,52 +349,25 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <SectionCta
-          label="Book a Free Call, We’ll Figure It Out Together"
-          sub="Not sure which one fits you?"
-        />
       </section>
 
-      {/* WHY INDEPENDENT */}
-      <section className="relative max-w-4xl mx-auto px-6 py-16 z-10">
-        <div className="text-center mb-10">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#C9A84C] font-bold">Why Independent</span>
-          <h2 className="font-display text-4xl md:text-5xl tracking-wide mt-3">Captive Agent vs. Peter Quinn</h2>
+      <section className={`${styles.process} relative mx-auto`} aria-labelledby="process-title">
+        <div className={styles.pathwayIntro}>
+          <span>WORKING TOGETHER</span>
+          <h2 id="process-title">Thoughtful guidance. Clear next steps.</h2>
         </div>
-
-        {/* column headers */}
-        <div className="grid grid-cols-2 gap-3 md:gap-4 mb-3 px-1">
-          <div className="text-center text-sm md:text-base font-bold text-[#8FA0BE] uppercase tracking-wider">Captive Agent</div>
-          <div className="text-center text-sm md:text-base font-bold text-[#E8C97A] uppercase tracking-wider">Peter Quinn</div>
+        <div className={styles.processGrid}>
+          <div><span>01</span><h3>Start with a conversation.</h3><p>Tell me about your family, your priorities, and the questions you want to answer.</p></div>
+          <div><span>02</span><h3>Understand your options.</h3><p>We’ll review your existing coverage and discuss options in language that makes sense.</p></div>
+          <div><span>03</span><h3>Choose your next step.</h3><p>Take the time you need to decide. When you’re ready, I’ll help you move forward.</p></div>
         </div>
-
-        <div className="space-y-3">
-          {comparison.map((row) => (
-            <div key={row.topic} className="rounded-2xl border border-white/10 overflow-hidden">
-              <div className="bg-white/[0.03] px-5 py-2.5 text-center text-[11px] uppercase tracking-[0.2em] text-[#C9A84C] font-bold">
-                {row.topic}
-              </div>
-              <div className="grid grid-cols-2 divide-x divide-white/10">
-                <div className="p-5 flex gap-3 items-start">
-                  <XMark />
-                  <span className="text-[#8FA0BE] text-sm leading-snug">{row.captive}</span>
-                </div>
-                <div className="p-5 flex gap-3 items-start bg-[#C9A84C]/[0.05]">
-                  <CheckMark />
-                  <span className="text-white text-sm leading-snug font-medium">{row.quinn}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <SectionCta label="Work With a Broker Who Works For YOU, Book Free" />
       </section>
 
       {/* OBJECTION CRUSHER */}
-      <section className="relative max-w-5xl mx-auto px-6 py-16 z-10">
+      <section className={`${styles.faq} relative max-w-5xl mx-auto px-6 py-16 z-10`}>
         <div className="text-center mb-10">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#C9A84C] font-bold">No Catch</span>
-          <h2 className="font-display text-4xl md:text-5xl tracking-wide mt-3">Let’s Clear This Up Right Now</h2>
+          <span className="text-xs uppercase tracking-[0.25em] text-[#C9A84C] font-bold">Before we meet</span>
+          <h2 className="font-display text-4xl md:text-5xl tracking-wide mt-3">A few things to know.</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -482,23 +378,30 @@ export default function Home() {
             </div>
           ))}
         </div>
-
-        <SectionCta label="Good. Book My FREE 30 Minute Call" />
       </section>
 
       {/* FINAL CTA */}
-      <section className="relative max-w-4xl mx-auto px-6 py-16 z-10">
+      <section className={`${styles.closing} relative max-w-4xl mx-auto px-6 py-16 z-10`}>
         <div className="bg-white/[0.03] border border-[#C9A84C]/30 rounded-3xl p-9 md:p-16 text-center">
           <h2 className="font-display text-4xl md:text-6xl tracking-wide leading-[1.05] mb-6">
-            Most People Find Out They’re <span className="text-[#C9A84C]">Underprotected When It’s Already Too Late.</span>
+            Your next chapter starts <span className="text-[#C9A84C]">with a conversation.</span>
           </h2>
           <p className="text-[#A9B6CE] text-lg md:text-xl max-w-2xl mx-auto mb-9">
-            Don’t be that family. It takes 2 minutes to book and 30 minutes to change everything.{' '}
-            <span className="text-white font-semibold">And it’s completely free.</span>
+            Bring your questions about coverage, your family, or your longer-term plans.
+            We’ll take the time to understand what matters to you.
           </p>
-          <CtaButton label="Book My FREE 30 Minute Call Now" />
-          <p className="text-sm text-[#7B8AA6] mt-5">No pitch · No pressure · No cost · Just answers.</p>
+          <CtaButton label="Schedule a conversation ↗" />
+          <p className="text-sm text-[#7B8AA6] mt-5">30 minutes · Complimentary · No obligation</p>
         </div>
+      </section>
+
+      <section id="schedule" className={styles.scheduling} aria-labelledby="scheduling-title">
+        <div className={styles.pathwayIntro}>
+          <span>LET’S TALK</span>
+          <h2 id="scheduling-title">Choose a time that works for you.</h2>
+          <p>A complimentary 30-minute conversation about your priorities and next steps.</p>
+        </div>
+        <CalendlyEmbed url={CALENDLY_URL} />
       </section>
 
       {/* FOOTER */}
@@ -548,12 +451,10 @@ export default function Home() {
       {/* MOBILE STICKY CTA */}
       <div className="fixed bottom-0 left-0 right-0 md:hidden z-50 bg-[#0A1428]/95 backdrop-blur border-t border-[#C9A84C]/30 p-3">
         <a
-          href={CALENDLY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#schedule"
           className="block w-full bg-[#C9A84C] text-[#0A1428] font-bold text-center py-4 rounded-xl active:scale-[0.98] transition-transform"
         >
-          Book Your FREE Call →
+          Schedule a conversation ↗
         </a>
       </div>
     </main>

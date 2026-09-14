@@ -1,0 +1,90 @@
+.interior {
+  --ink: #1b332a;
+  --muted: #596559;
+  --accent: #91472d;
+  min-height: 100vh;
+  color: var(--ink);
+  background: #f5f2e9;
+  font-family: var(--font-sans), Arial, sans-serif;
+}
+.interior :global(.font-display), .interior :global(.article) h1, .interior :global(.article) h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: -.035em;
+  font-weight: 400;
+}
+.interior :is(h1,h2,h3) { color: var(--ink); text-wrap: balance; }
+.interior h2 { font-size: clamp(30px,3.2vw,42px); line-height: 1.2; }
+.interior h3 { font-size: 25px; line-height: 1.3; }
+.interior p { line-height: 1.8; }
+.interior [class*='text-[#'] { color: var(--muted); }
+.interior [class*='text-white'] { color: var(--ink); }
+.interior [class*='text-[#C9A84C]'], .interior [class*='text-[#E8C97A]'], .interior [class*='text-[#D6BD72]'] { color: var(--accent); }
+.interior [class*='border'], .interior :global(.article) :is(th,td) { border-color: #d4d9cc; }
+.interior [class*='rounded-'] { border-radius: 6px; }
+.interior [class*='shadow-'] { box-shadow: none; }
+.interior a, .interior button { transition: background .2s, color .2s; }
+.interior a:focus-visible, .interior button:focus-visible, .interior summary:focus-visible { outline: 3px solid #a34c2d; outline-offset: 5px; }
+.interior a[class*='bg-[#'], .interior button[class*='bg-[#'] {
+  background: #d8b985; color: #1b332a; border-radius: 4px; font-size: 13px; line-height: 1.6; font-weight: 600; padding: 16px 24px; box-shadow: none;
+}
+.interior a[class*='bg-[#']:hover, .interior button[class*='bg-[#']:hover { background: #e8cfa5; }
+.interior > section { width: 100%; max-width: 1120px; padding: 64px 40px; margin-inline: auto; }
+.interior > footer { --ink: #f5f2e9; --muted: #c1cdbb; --accent: #dfc08c; color: var(--ink); background: #1b332a; padding: 56px 24px 32px; margin-top: 32px; }
+.interior > footer a:hover { color: #fffaf0; }
+.interior .hero {
+  --ink: #fffaf0; --muted: #d3ddce; --accent: #e7c68f;
+  color: var(--ink); max-width: none; padding: 80px max(24px, calc((100% - 980px) / 2));
+  background: radial-gradient(ellipse at 100% 0%, #3b5745, transparent 70%), #213c30;
+}
+.hero h1 { font-size: clamp(42px,5.2vw,68px); line-height: 1.08; }
+.hero > div:first-child { border: none; background: transparent; padding: 0; font-size: 10px; letter-spacing: .16em; }
+.hero p { font-size: 16px; }
+.hero p:last-child { font-size: 12px; }
+.strategy > section:not(.hero) h2 { max-width: 760px; margin-inline: auto; }
+.strategy > section > :global(.grid) > :is(div,a,li) { background: #faf8f2; border-radius: 6px; }
+.strategy > section > div[class*='grid'] > :is(div,a), .strategy > section > ul > li { background: #faf8f2; }
+.strategy > section > div[class*='grid'] > a:hover { background: #e8eadd; border-color: #aebba4; }
+.strategy [id='assessment'] { max-width: 880px; scroll-margin-top: 24px; }
+.strategy [id='assessment'] > div:last-child { border: 1px solid #d4d9cc; padding: 40px; background: #fffdf8; box-shadow: 0 16px 48px #1b332a08; }
+.strategy form :is(input,select) { border-radius: 4px; min-height: 48px; font-size: 16px; color: #1b332a; background: #fff; }
+.strategy form input[type='checkbox'] { min-height: auto; accent-color: #91472d; }
+.strategy form h3 { font-size: 11px; color: #91472d; }
+.strategy form :is(input,select):focus { outline: 2px solid #91472d; outline-offset: 2px; }
+.strategy form button { min-height: 52px; }
+.strategy form button:disabled { cursor: wait; }
+.strategy :global(.calendly-inline-widget) { min-width: 0 !important; width: 100%; }
+.reading > article, .legal > article { width: 100%; max-width: 840px; margin-inline: auto; padding: 48px 40px 56px; }
+.interior :global(.article) { color: #495748; font-size: 16px; line-height: 1.85; }
+.interior :global(.article) > h1 { color: #1b332a; font-size: clamp(36px,4.3vw,54px); line-height: 1.12; margin-bottom: 24px; }
+.interior :global(.article) :global(.lead) { color: #596559; font-size: 19px; line-height: 1.75; margin-bottom: 32px; }
+.interior :global(.article) h2 { color: #1b332a; font-size: 30px; margin-top: 44px; }
+.interior :global(.article) h3 { color: #1b332a; font-size: 20px; }
+.interior :global(.article) strong { color: #1b332a; }
+.interior :global(.article) a { color: #91472d; text-decoration-color: #91472d66; }
+.interior :global(.article) a:hover { color: #1b332a; }
+.interior :global(.article) li::before { color: #91472d; }
+.interior :global(.article) blockquote { color: #596559; border-color: #b99765; background: #eaece2; padding: 20px 24px; }
+.interior :global(.article) :global(.table-wrap) { border-color: #d4d9cc; border-radius: 6px; background: #fffdf8; }
+.interior :global(.article) thead th { background: #e8eadd; color: #1b332a; white-space: normal; }
+.interior :global(.article) tbody th { color: #1b332a; }
+.interior :global(.article) :is(th,td) { padding: 16px; }
+.interior :global(.article) details { border-width: 1px 0 0; border-radius: 0; background: transparent; padding: 22px 0; }
+.interior :global(.article) summary { color: #1b332a; font-size: 16px; }
+.reading > section { max-width: 840px; padding-top: 0; }
+.reading > section > div { --ink: #f5f2e9; --muted: #ccd5c6; --accent: #dfc08c; color: var(--ink); background: #213c30; border: none; border-radius: 6px; }
+.legal > article > h1 { margin-top: 32px; }
+@media(max-width:900px) {
+ .strategy > section > div[class*='lg:grid-cols-4'] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:640px) {
+ .interior > section { padding: 44px 24px; }
+ .interior .hero { padding: 56px 24px; }
+ .reading > article, .legal > article { padding: 32px 24px 40px; }
+ .interior :global(.article) > h1 { font-size: 37px; }
+ .interior :global(.article) h2 { font-size: 28px; }
+ .strategy [id='assessment'] > div:last-child { padding: 24px 20px; }
+ .strategy > section > div[class*='lg:grid-cols-4'] { grid-template-columns: 1fr; }
+ .strategy > section > div[class*='grid'] > div[class*='p-8'] { padding: 24px 16px; }
+ .reading > section > div { padding: 32px 24px; }
+}
+@media(prefers-reduced-motion:reduce) { .interior * { transition: none !important; animation: none !important; } }

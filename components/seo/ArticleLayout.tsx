@@ -1,3 +1,5 @@
+import styles from '../../app/interior.module.css'
+import SiteNav from '../SiteNav'
 import Breadcrumbs, { type Crumb } from './Breadcrumbs'
 import ClusterLinks from './ClusterLinks'
 import { ASSESSMENT_URL } from './config'
@@ -13,34 +15,8 @@ export default function ArticleLayout({
   children: React.ReactNode
 }) {
   return (
-    <main className="min-h-screen bg-[#0A1428] text-white font-sans overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-[400px] bg-gradient-to-b from-[#C9A84C]/8 to-transparent pointer-events-none" />
-
-      {/* NAV */}
-      <nav className="relative flex items-center justify-between px-6 py-5 max-w-5xl mx-auto z-10">
-        <a href="/" className="flex flex-col">
-          <span className="font-display text-2xl tracking-wide leading-none">
-            Quinn <span className="text-[#C9A84C]">Consulting</span>
-          </span>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#7B8AA6] mt-1">
-            Private Wealth Strategy · Mesa, Arizona
-          </span>
-        </a>
-        <div className="flex items-center gap-5">
-          <a
-            href="/iul"
-            className="hidden sm:inline-block text-sm font-semibold text-[#A9B6CE] hover:text-[#E8C97A] transition-colors"
-          >
-            IUL Guide
-          </a>
-          <a
-            href={ASSESSMENT_URL}
-            className="hidden sm:inline-block bg-[#C9A84C] text-[#0A1428] font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-[#E8C97A] transition-all"
-          >
-            Take the Assessment
-          </a>
-        </div>
-      </nav>
+    <main className={`${styles.interior} ${styles.reading}`}>
+      <SiteNav />
 
       {/* ARTICLE */}
       <article className="relative max-w-3xl mx-auto px-6 pt-6 pb-16 z-10">

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { Bebas_Neue, DM_Sans } from 'next/font/google'
 import './globals.css'
 
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${bebas.variable} ${dmSans.variable}`}>
       <body className="antialiased">
         {children}
-        <script
+        <Script
+          id="leadconnector-chat"
+          strategy="afterInteractive"
           src="https://widgets.leadconnectorhq.com/loader.js"
           data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
           data-widget-id="6aa4595b5b2ec56e21e6e6d0"
