@@ -6,7 +6,7 @@ import BookingEmbed from '../../components/BookingEmbed'
 import ClusterLinks from '../../components/seo/ClusterLinks'
 
 import { BOOKING_URL } from '../../lib/booking'
-const PDF_URL = '/documents/High_Earner_Wealth_Assessment.pdf'
+import WorksheetGate from '../../components/WorksheetGate'
 
 export const metadata: Metadata = {
   title: 'High Income Strategy Assessment | Peter Quinn',
@@ -292,20 +292,7 @@ export default function HighEarnerWealthAssessment() {
               Complete this worksheet before your appointment so we can focus on strategy rather than
               information gathering.
             </p>
-            <a
-              href={PDF_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-              className="inline-flex items-center justify-center gap-2 font-bold text-base px-6 py-4 rounded-xl bg-[#C9A84C] text-[#0A1428] hover:bg-[#E8C97A] transition-all active:scale-[0.98] mt-auto"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              Download PDF
-            </a>
+            <WorksheetGate />
           </div>
 
           {/* Right, booking embed */}
@@ -356,10 +343,12 @@ export default function HighEarnerWealthAssessment() {
               Start your assessment
             </a>
             <a
-              href="#schedule"
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block w-full sm:w-auto font-bold text-base md:text-lg px-10 py-5 rounded-xl bg-white/[0.04] border border-white/15 text-white hover:border-[#C9A84C]/50 hover:bg-white/[0.07] transition-all active:scale-[0.98] text-center"
             >
-              Schedule a conversation
+              Book a free call
             </a>
           </div>
         </div>
@@ -372,10 +361,11 @@ export default function HighEarnerWealthAssessment() {
           Quinn <span className="text-[#C9A84C]">Consulting</span>
         </p>
         <p className="text-[#7B8AA6] text-xs uppercase tracking-[0.2em] mb-6">Mesa, Arizona</p>
-        <p className="text-[#7B8AA6] text-xs mb-6">Licensed Insurance Broker · Business Owner</p>
-        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">
+        <p className="text-[#7B8AA6] text-xs mb-3">Licensed Insurance Broker · Business Owner</p>
+        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-2">
           Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
         </p>
+        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">NPN:</p>
         <div className="flex items-center justify-center gap-5 text-sm mb-6">
           <a
             href="https://www.instagram.com/quinn_wealth_consulting?utm_source=qr&stkn=N256aXYzMzAxamR3"

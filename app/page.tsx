@@ -11,31 +11,39 @@ import { BOOKING_URL } from '../lib/booking'
 import BookingEmbed from '../components/BookingEmbed'
 
 function CtaButton({
-  label,
-  variant = 'gold',
+  label = 'Book a free call',
   className = '',
 }: {
-  label: string
-  variant?: 'gold' | 'dark'
+  label?: string
   className?: string
 }) {
-  const base =
-    'inline-block font-bold text-base md:text-lg px-8 md:px-10 py-4 md:py-5 rounded-xl transition-all active:scale-[0.98] text-center'
-  const styles =
-    variant === 'dark'
-      ? 'bg-[#0A1428] text-[#E8C97A] hover:bg-[#0E1E3A] shadow-xl'
-      : 'bg-[#C9A84C] text-[#0A1428] hover:bg-[#E8C97A] shadow-2xl shadow-[#C9A84C]/30'
   return (
-    <a href="#schedule" className={`${base} ${styles} ${className}`}>
+    <a
+      href={BOOKING_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-block font-bold text-base md:text-lg px-8 md:px-10 py-4 md:py-5 rounded-xl transition-all active:scale-[0.98] text-center bg-[#C9A84C] text-[#0A1428] hover:bg-[#E8C97A] shadow-2xl shadow-[#C9A84C]/30 ${className}`}
+    >
       {label}
     </a>
+  )
+}
+
+function RepeatCta() {
+  return (
+    <section className="relative max-w-4xl mx-auto px-6 py-8 z-10 text-center">
+      <p className="text-[#A9B6CE] text-lg md:text-xl max-w-2xl mx-auto mb-5 leading-relaxed">
+        Talk with a licensed insurance broker about protecting your family and planning your future.
+      </p>
+      <CtaButton />
+    </section>
   )
 }
 
 const livingBenefits = [
   {
     title: 'Critical Illness',
-    body: 'Get diagnosed with cancer and your policy pays you a lump sum immediately.',
+    body: 'If you are diagnosed with a covered critical illness, a living benefit may be available while you are living. What is paid depends on the policy and the issuing carrier.',
     icon: (
       <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 21C12 21 4 14.5 4 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 2.5C20 14.5 12 21 12 21z" />
@@ -45,7 +53,7 @@ const livingBenefits = [
   },
   {
     title: 'Chronic Illness',
-    body: 'Can’t perform daily activities due to illness, your policy covers your income.',
+    body: 'If a covered chronic illness limits daily activities, a living benefit may help with income. Availability depends on the policy and the issuing carrier.',
     icon: (
       <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 12h4l2 5 4-10 2 5h6" />
@@ -64,7 +72,7 @@ const livingBenefits = [
   },
   {
     title: 'Disability',
-    body: 'Injury or illness stops you from working, your paycheck keeps coming.',
+    body: 'If a covered injury or illness keeps you from working, disability coverage is designed to help replace income. Benefits depend on the policy and the issuing carrier.',
     icon: (
       <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" />
@@ -77,7 +85,7 @@ const livingBenefits = [
 const products = [
   {
     title: 'Term Life',
-    body: 'The most affordable protection you can get. Covers your family if you pass AND pays you a cash benefit if you get diagnosed with a critical illness while the policy is active.',
+    body: 'Protection for a set number of years if your family depends on your income. Some policies can include a living benefit for a covered critical illness. What is included depends on the policy and the issuing carrier.',
     icon: (
       <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 3l7 3v6c0 4-3 7-7 8-4-1-7-4-7-8V6l7-3z" />
@@ -85,8 +93,8 @@ const products = [
     ),
   },
   {
-    title: 'IUL',
-    body: 'Indexed Universal Life builds tax free cash value tied to market performance with zero downside risk. Think of it as a retirement account the IRS can’t touch, with living benefits built in.',
+    title: 'I.U.L.',
+    body: 'Indexed Universal Life (I.U.L.) can build tax-advantaged cash value linked to a market index. The design helps protect against market losses. Guarantees depend on the policy and the issuing carrier.',
     icon: (
       <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 17l5-5 4 4 8-8" />
@@ -96,7 +104,7 @@ const products = [
   },
   {
     title: 'Mortgage Protection',
-    body: 'If you die or get diagnosed with a serious illness, your mortgage gets paid. Your family stays in their home no matter what happens to you.',
+    body: 'Mortgage protection is designed to help cover the mortgage if you die or have a covered serious illness. Whether a benefit is paid depends on the policy and the issuing carrier.',
     icon: (
       <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 10l9-7 9 7" />
@@ -107,7 +115,7 @@ const products = [
   },
   {
     title: 'Whole Life',
-    body: 'Guaranteed cash value that grows every single year regardless of the market. Borrow against it, pass it on, or use it while you’re alive. Never goes down.',
+    body: 'Whole life can build cash value you may borrow against or leave to your family. Guarantees depend on the policy and the issuing carrier.',
     icon: (
       <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.3L12 16.8 6.4 19.5l1.1-6.3L3 8.9 9 8z" />
@@ -115,62 +123,12 @@ const products = [
     ),
   },
   {
-    title: 'Infinite Banking',
-    body: 'Stop paying interest to banks. Use a specially structured whole life policy as your own personal banking system. Borrow against your cash value and pay yourself back.',
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 9l9-5 9 5" />
-        <path d="M4 10v8M20 10v8M9 10v8M15 10v8" />
-        <path d="M2 21h20" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Final Expense',
-    body: 'Covers funeral and burial costs so your family never has to make a financial decision while they’re grieving. Policies start as low as a few dollars a day.',
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20.8 7.6a5 5 0 0 0-8.8-2 5 5 0 0 0-8.8 2c-1 3 1.5 6 8.8 10.4C19.3 13.6 21.8 10.6 20.8 7.6z" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Annuities',
-    body: 'A guaranteed income stream you cannot outlive. Put money in, get a check every month for life. No market risk, no running out.',
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v10M9.5 9.5h3.5a2 2 0 0 1 0 4h-3M14.5 14.5h-3.5" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Long Term Care',
-    body: 'The average nursing home costs $10,000 a month. Medicare barely covers it. This policy pays those costs so your savings and your family are protected.',
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6" />
-        <path d="M3 14h18M3 18h18M7 9V6h4v3" />
-      </svg>
-    ),
-  },
-  {
     title: 'Disability Income',
-    body: 'Your ability to earn is your most valuable asset. If an injury or illness stops you from working, this policy replaces your paycheck so your bills keep getting paid.',
+    body: 'If a covered injury or illness keeps you from working, disability income coverage is designed to help replace part of your paycheck. Benefits depend on the policy and the issuing carrier.',
     icon: (
       <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="7" width="18" height="12" rx="2" />
         <path d="M3 11h18M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Small Biz Planning',
-    body: 'Key person insurance, buy sell agreements, business continuation. If you can’t show up, your business keeps running and your partners are protected.',
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="7" width="18" height="13" rx="2" />
-        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
       </svg>
     ),
   },
@@ -212,16 +170,18 @@ export default function Home() {
           <span className="text-[#C9A84C]">Plan for what’s next.</span>
         </h1>
 
-        <p className="text-lg md:text-2xl text-[#A9B6CE] max-w-2xl mx-auto leading-relaxed mb-10">
-          Personal guidance on life insurance, living benefits, and wealth strategy.
-          Work directly with Peter Quinn to understand your options and choose your next step.
+        <p className="text-lg md:text-2xl text-[#A9B6CE] max-w-2xl mx-auto leading-relaxed mb-4">
+          Personal guidance on life insurance and living benefits.
+          Work directly with Peter Quinn to understand your options.
         </p>
 
+        <p className="text-lg md:text-2xl text-white max-w-2xl mx-auto leading-relaxed mb-8">
+          Talk with a licensed insurance broker about protecting your family and planning your future.
+        </p>
         <div className={styles.heroActions}>
-          <CtaButton label="Schedule a conversation ↗" />
-          <a href="#living-benefits" className={styles.secondaryLink}>Explore living benefits ↓</a>
+          <CtaButton />
         </div>
-        <p className="text-sm text-[#7B8AA6] mt-5">A complimentary 30-minute conversation. No obligation.</p>
+        <p className="text-sm text-[#7B8AA6] mt-5">A complimentary 30 minute conversation. No obligation.</p>
       </section>
 
       {/* WHO I AM */}
@@ -262,6 +222,21 @@ export default function Home() {
         {/* Intro video, autoplays as it scrolls into view, tap for sound */}
         <SectionVideo />
       </section>
+
+      <section className="relative max-w-4xl mx-auto px-6 py-10 z-10">
+        <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-8 md:p-12">
+          <span className="text-xs uppercase tracking-[0.25em] text-[#C9A84C] font-bold">Why I do this</span>
+          <h2 className="font-display text-3xl md:text-4xl tracking-wide mt-3 mb-5">This work is personal.</h2>
+          <p className="text-[#A9B6CE] text-base md:text-lg leading-relaxed mb-4">
+            I am a dad, and I work in special education. I have volunteered with the Paralyzed Veterans of America since I was 16. My father, also named Peter Quinn, is a quadriplegic wounded veteran.
+          </p>
+          <p className="text-[#A9B6CE] text-base md:text-lg leading-relaxed">
+            That is why I sit down with families and talk about protection that can be there while you are living, not only after you are gone.
+          </p>
+        </div>
+      </section>
+
+      <RepeatCta />
 
       <section className={styles.pathways} aria-label="Find your next step">
         <div className={styles.pathwayIntro}>
@@ -328,6 +303,8 @@ export default function Home() {
 
       </section>
 
+      <RepeatCta />
+
       {/* PRODUCTS */}
       <section className={`${styles.products} relative max-w-6xl mx-auto px-6 py-16 z-10`}>
         <div className="text-center mb-12">
@@ -348,11 +325,21 @@ export default function Home() {
                 {p.icon}
               </div>
               <h3 className="font-display text-2xl tracking-wide mb-2">{p.title}</h3>
-              <p className="text-[#8FA0BE] text-sm leading-relaxed">{p.body}</p>
+              <p className="text-[#8FA0BE] text-sm leading-relaxed mb-4">{p.body}</p>
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block font-bold text-sm px-4 py-2 rounded-lg bg-[#C9A84C] text-[#0A1428] hover:bg-[#E8C97A]"
+              >
+                Book a free call
+              </a>
             </div>
           ))}
         </div>
       </section>
+
+      <RepeatCta />
 
       <section className={`${styles.process} relative mx-auto`} aria-labelledby="process-title">
         <div className={styles.pathwayIntro}>
@@ -393,7 +380,7 @@ export default function Home() {
             Bring your questions about coverage, your family, or your longer-term plans.
             We’ll take the time to understand what matters to you.
           </p>
-          <CtaButton label="Schedule a conversation ↗" />
+          <CtaButton />
           <p className="text-sm text-[#7B8AA6] mt-5">30 minutes · Complimentary · No obligation</p>
         </div>
       </section>
@@ -421,10 +408,11 @@ export default function Home() {
           <span className="text-[#C9A84C]">·</span>
           <span>Wealth Strategy</span>
         </div>
-        <p className="text-[#7B8AA6] text-xs mb-6">Licensed Independent Broker · Alliance Group</p>
-        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">
+        <p className="text-[#7B8AA6] text-xs mb-3">Licensed Independent Broker · Alliance Group</p>
+        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-2">
           Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
         </p>
+        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">NPN:</p>
         <div className="flex items-center justify-center gap-5 text-sm mb-6">
           <a
             href="https://www.instagram.com/quinn_wealth_consulting?utm_source=qr&stkn=N256aXYzMzAxamR3"
@@ -457,10 +445,12 @@ export default function Home() {
       {/* MOBILE STICKY CTA */}
       <div className="fixed bottom-0 left-0 right-0 md:hidden z-50 bg-[#0A1428]/95 backdrop-blur border-t border-[#C9A84C]/30 p-3">
         <a
-          href="#schedule"
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="block w-full bg-[#C9A84C] text-[#0A1428] font-bold text-center py-4 rounded-xl active:scale-[0.98] transition-transform"
         >
-          Schedule a conversation ↗
+          Book a free call
         </a>
       </div>
     </main>
