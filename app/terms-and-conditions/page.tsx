@@ -33,7 +33,10 @@ export default function TermsPage() {
         <h2>Contact</h2>
         <p>Quinn Consulting is an independent insurance broker serving clients from Mesa, Arizona. Questions can be raised through our <a href="/#schedule">consultation booking page</a>.</p>
       </article>
-      <footer><ClusterLinks /></footer>
+      <footer>
+        <ClusterLinks />
+        <p className="text-center text-xs text-[#7B8AA6] mt-6">NPN 21677883</p>
+      </footer>
     </main>
   )
 }
