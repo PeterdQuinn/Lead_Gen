@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Terms & Conditions | Quinn Consulting',
   description: 'Terms and Conditions for Quinn Consulting.',
+  alternates: { canonical: '/terms-and-conditions' },
 }
 
 export default function TermsPage() {

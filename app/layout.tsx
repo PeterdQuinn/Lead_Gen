@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Bebas_Neue, DM_Sans } from 'next/font/google'
+import ChatPlacement from '../components/ChatPlacement'
 import './globals.css'
 
 const bebas = Bebas_Neue({
@@ -17,13 +18,21 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.peterdquinn.com'),
-  title: 'Peter Quinn | Living Benefits & Life Insurance, Mesa, AZ',
+  title: 'Peter Quinn | Licensed Insurance Broker, Mesa, AZ',
   description:
-    'Most people think life insurance only pays when you die. Every policy Peter Quinn builds pays YOU at diagnosis, cancer, heart attack, stroke, and more. Book a FREE 30-minute call. No cost, no obligation.',
+    'Talk with Peter Quinn, a licensed insurance broker, about protecting your family and planning your future. Living benefits may be available while you are living. Guarantees depend on the policy and the issuing carrier. Book a free 30 minute call.',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Your Death Benefit Is Meant For You While You’re Alive',
-    description: 'Independent broker in Mesa, AZ. Living benefits built into every policy. Book a FREE 30 minute call, no cost, no obligation.',
+    title: 'Peter Quinn | Licensed Insurance Broker',
+    description:
+      'Talk with a licensed insurance broker about protecting your family and planning your future. Book a free 30 minute call.',
     type: 'website',
+    url: 'https://www.peterdquinn.com',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Peter Quinn, licensed insurance broker in Mesa, Arizona' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og.jpg'],
   },
 }
 
@@ -32,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${bebas.variable} ${dmSans.variable}`}>
       <body className="antialiased">
         {children}
+        <ChatPlacement />
         <Script
           id="leadconnector-chat"
           strategy="afterInteractive"

@@ -147,3 +147,15 @@ main {
 .article tr:last-child th {
   border-bottom: none;
 }
+
+/* Keep the injected chat bubble above the mobile booking bar. */
+@media (max-width: 767px) {
+  iframe[title*='chat' i],
+  iframe[title*='Chat'],
+  [class*='lc_text'],
+  [id*='chat-widget'],
+  chat-widget {
+    bottom: 108px !important;
+    z-index: 40 !important;
+  }
+}
