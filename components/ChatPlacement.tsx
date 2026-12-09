@@ -2,43 +2,43 @@
 
 import { useEffect } from 'react'
 
-// The chat widget is injected after load and sits on top of the mobile booking
-// bar. Keep it above that bar, and never over a booking button.
+const BUBBLE_BOTTOM = '100px'
+const PROMPT_BOTTOM = '168px'
+
+function placeWidget() {
+  const mobile = window.innerWidth < 768
+  const roots: ParentNode[] = [document]
+  const hosts = document.querySelectorAll('chat-widget')
+  hosts.forEach((host) => {
+    if (host.shadowRoot) roots.push(host.shadowRoot)
+  })
+
+  for (const root of roots) {
+    const bubble = root.querySelector('#lc_text-widget--btn')
+    const prompt = root.querySelector('#lc_text-widget')
+    for (const node of [bubble, prompt]) {
+      if (!(node instanceof HTMLElement)) continue
+      if (mobile) {
+        node.style.setProperty('bottom', node.id === 'lc_text-widget--btn' ? BUBBLE_BOTTOM : PROMPT_BOTTOM, 'important')
+      } else {
+        node.style.removeProperty('bottom')
+      }
+    }
+  }
+}
+
+// The LeadConnector chat lives in a shadow root, so page CSS cannot reach it.
+// On a phone, lift the bubble and the prompt above the booking bar.
 export default function ChatPlacement() {
   useEffect(() => {
-    const place = () => {
-      const mobile = window.innerWidth < 768
-      const nodes = document.querySelectorAll('body *')
-      nodes.forEach((node) => {
-        if (!(node instanceof HTMLElement)) return
-        const id = `${node.id} ${node.className}`.toLowerCase()
-        const title = (node.getAttribute('title') || '').toLowerCase()
-        const looksLikeChat =
-          id.includes('chat') ||
-          id.includes('leadconnector') ||
-          id.includes('lc_text') ||
-          title.includes('chat')
-        if (!looksLikeChat) return
-        const style = getComputedStyle(node)
-        if (style.position !== 'fixed' && style.position !== 'absolute') return
-        if (mobile) {
-          node.style.setProperty('bottom', '108px', 'important')
-          node.style.setProperty('z-index', '40', 'important')
-        } else {
-          node.style.removeProperty('bottom')
-          node.style.removeProperty('z-index')
-        }
-      })
-    }
-
-    place()
-    const observer = new MutationObserver(place)
+    placeWidget()
+    const observer = new MutationObserver(placeWidget)
     observer.observe(document.body, { childList: true, subtree: true })
-    window.addEventListener('resize', place)
-    const timer = window.setInterval(place, 1500)
+    window.addEventListener('resize', placeWidget)
+    const timer = window.setInterval(placeWidget, 1000)
     return () => {
       observer.disconnect()
-      window.removeEventListener('resize', place)
+      window.removeEventListener('resize', placeWidget)
       window.clearInterval(timer)
     }
   }, [])
