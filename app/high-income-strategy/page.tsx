@@ -365,7 +365,7 @@ export default function HighEarnerWealthAssessment() {
         <p className="text-[#7B8AA6] text-xs leading-relaxed mb-2">
           Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
         </p>
-        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">NPN:</p>
+        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">NPN 21677883</p>
         <div className="flex items-center justify-center gap-5 text-sm mb-6">
           <a
             href="https://www.instagram.com/quinn_wealth_consulting?utm_source=qr&stkn=N256aXYzMzAxamR3"

@@ -34,7 +34,10 @@ export default function PrivacyPolicyPage() {
         <p>Quinn Consulting is an independent insurance broker serving clients from Mesa, Arizona. Questions about this policy can be raised through our <a href="/#schedule">consultation booking page</a>.</p>
         <p>We may update this policy from time to time by posting a revised effective date on this page.</p>
       </article>
-      <footer><ClusterLinks /></footer>
+      <footer>
+        <ClusterLinks />
+        <p className="text-center text-xs text-[#7B8AA6] mt-6">NPN 21677883</p>
+      </footer>
     </main>
   )
 }

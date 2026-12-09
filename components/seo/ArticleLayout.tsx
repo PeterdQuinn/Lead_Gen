@@ -64,7 +64,7 @@ export default function ArticleLayout({
         <p className="text-[#7B8AA6] text-xs leading-relaxed mb-2">
           Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
         </p>
-        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">NPN:</p>
+        <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">NPN 21677883</p>
         <p className="text-[#5E6E8A] text-xs max-w-2xl mx-auto leading-relaxed">
           For informational and educational purposes only. This content is not financial, tax, legal,
           or investment advice, and is not an offer or solicitation to buy any product. Indexed
