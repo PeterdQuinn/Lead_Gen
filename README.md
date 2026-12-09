@@ -54,7 +54,7 @@ await fetch('https://formspree.io/f/YOUR_FORM_ID', {
 The Calendly URL is set once in `lib/booking.ts`:
 
 ```ts
-export const CALENDLY_URL = 'https://calendly.com/quinnconsulting/30min'
+export const CALENDLY_URL = 'https://calendly.com/fullstackservicesllc/30min'
 ```
 
 Change it there to update both embedded calendars and all direct Calendly links.
