@@ -3,10 +3,10 @@
 import { useState } from 'react'
 
 interface Props {
-  calendlyUrl: string
+  bookingUrl: string
 }
 
-export default function LeadForm({ calendlyUrl }: Props) {
+export default function LeadForm({ bookingUrl }: Props) {
   const [form, setForm] = useState({
     firstName: '',
     email: '',
@@ -58,7 +58,7 @@ export default function LeadForm({ calendlyUrl }: Props) {
     setSubmitted(true)
 
     setTimeout(() => {
-      window.open(calendlyUrl, '_blank', 'noopener,noreferrer')
+      window.open(bookingUrl, '_blank', 'noopener,noreferrer')
     }, 400)
   }
 
@@ -71,7 +71,7 @@ export default function LeadForm({ calendlyUrl }: Props) {
           Your calendar is opening now. Pick a time that works.
         </p>
         <a
-          href={calendlyUrl}
+          href={bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block bg-[#C9A84C] text-[#1A1A2E] font-bold px-8 py-3 rounded-xl hover:bg-[#E8C97A] transition-colors"

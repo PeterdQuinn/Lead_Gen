@@ -2,10 +2,10 @@ import styles from '../interior.module.css'
 import SiteNav from '../../components/SiteNav'
 import type { Metadata } from 'next'
 import HighEarnerForm from '../../components/HighEarnerForm'
-import CalendlyEmbed from '../../components/CalendlyEmbed'
+import BookingEmbed from '../../components/BookingEmbed'
 import ClusterLinks from '../../components/seo/ClusterLinks'
 
-import { CALENDLY_URL } from '../../lib/booking'
+import { BOOKING_URL } from '../../lib/booking'
 const PDF_URL = '/documents/High_Earner_Wealth_Assessment.pdf'
 
 export const metadata: Metadata = {
@@ -272,7 +272,7 @@ export default function HighEarnerWealthAssessment() {
           </p>
         </div>
         <div className="bg-white rounded-3xl p-6 md:p-10 shadow-2xl shadow-black/30">
-          <HighEarnerForm calendlyUrl={CALENDLY_URL} />
+          <HighEarnerForm bookingUrl={BOOKING_URL} />
         </div>
       </section>
 
@@ -308,7 +308,7 @@ export default function HighEarnerWealthAssessment() {
             </a>
           </div>
 
-          {/* Right, Calendly embed */}
+          {/* Right, booking embed */}
           <div className="bg-white/[0.03] border border-[#C9A84C]/30 rounded-3xl p-8 flex flex-col">
             <h3 className="font-display text-2xl md:text-3xl tracking-wide mb-3">
               Schedule Strategy Session
@@ -317,7 +317,7 @@ export default function HighEarnerWealthAssessment() {
               Choose a time that works best for your schedule.
             </p>
             <div className="mt-auto">
-              <CalendlyEmbed url={CALENDLY_URL} />
+              <BookingEmbed url={BOOKING_URL} />
             </div>
           </div>
         </div>

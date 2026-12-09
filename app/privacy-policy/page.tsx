@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
         <h2>How we use information</h2>
         <p>We use submitted information to respond to inquiries, schedule consultations, prepare for requested reviews, provide requested resources, and improve our website and services. We do not sell or rent personal information or leads.</p>
         <h2>Service providers</h2>
-        <p>We use service providers such as GoHighLevel/LeadConnector, Calendly, and Web3Forms to provide chat, scheduling, and form delivery. Those providers process information according to their own privacy terms and our instructions.</p>
+        <p>We use service providers such as GoHighLevel/LeadConnector, Google Calendar, and Web3Forms to provide chat, scheduling, and form delivery. Those providers process information according to their own privacy terms and our instructions.</p>
         <h2>Text messages and email</h2>
         <p>If you separately opt in to receive text messages or email communications, we will use that permission for the purposes described at the time of collection. Message frequency varies. Consent is not a condition of purchasing any service. You can opt out of texts by replying STOP and request help by replying HELP. Message and data rates may apply.</p>
         <h2>Security and retention</h2>

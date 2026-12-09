@@ -7,8 +7,8 @@ import SectionVideo from '../components/SectionVideo'
 import HighIncomeCTA from '../components/HighIncomeCTA'
 import ClusterLinks from '../components/seo/ClusterLinks'
 
-import { CALENDLY_URL } from '../lib/booking'
-import CalendlyEmbed from '../components/CalendlyEmbed'
+import { BOOKING_URL } from '../lib/booking'
+import BookingEmbed from '../components/BookingEmbed'
 
 function CtaButton({
   label,
@@ -404,7 +404,7 @@ export default function Home() {
           <h2 id="scheduling-title">Choose a time that works for you.</h2>
           <p>A complimentary 30-minute conversation about your priorities and next steps.</p>
         </div>
-        <CalendlyEmbed url={CALENDLY_URL} />
+        <BookingEmbed url={BOOKING_URL} />
       </section>
 
       {/* FOOTER */}
