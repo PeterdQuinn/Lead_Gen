@@ -62,7 +62,7 @@ export default function ArticleLayout({
         </p>
         <p className="text-[#7B8AA6] text-xs uppercase tracking-[0.2em] mb-3">Mesa, Arizona</p>
         <p className="text-[#7B8AA6] text-xs leading-relaxed mb-2">
-          Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
+          Licensed in multiple states | NPN 21677883
         </p>
         <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">NPN 21677883</p>
         <p className="text-[#5E6E8A] text-xs max-w-2xl mx-auto leading-relaxed">

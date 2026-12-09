@@ -211,7 +211,7 @@ export default function Home() {
               <span className="text-[#C9A84C] font-semibold">30+ carriers</span> to help you explore coverage around your priorities.
             </p>
             <p className="text-[#A9B6CE] text-base md:text-lg leading-relaxed mb-4">
-              Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
+              Licensed in multiple states | NPN 21677883
             </p>
             <p className="text-[#A9B6CE] text-base md:text-lg leading-relaxed">
               We start with your family, your existing coverage, and what you want to achieve. Then we talk through the options together.
@@ -410,7 +410,7 @@ export default function Home() {
         </div>
         <p className="text-[#7B8AA6] text-xs mb-3">Licensed Independent Broker · Alliance Group</p>
         <p className="text-[#7B8AA6] text-xs leading-relaxed mb-2">
-          Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
+          Licensed in multiple states | NPN 21677883
         </p>
         <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">NPN 21677883</p>
         <div className="flex items-center justify-center gap-5 text-sm mb-6">

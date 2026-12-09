@@ -363,7 +363,7 @@ export default function HighEarnerWealthAssessment() {
         <p className="text-[#7B8AA6] text-xs uppercase tracking-[0.2em] mb-6">Mesa, Arizona</p>
         <p className="text-[#7B8AA6] text-xs mb-3">Licensed Insurance Broker · Business Owner</p>
         <p className="text-[#7B8AA6] text-xs leading-relaxed mb-2">
-          Licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan.
+          Licensed in multiple states | NPN 21677883
         </p>
         <p className="text-[#7B8AA6] text-xs leading-relaxed mb-6">NPN 21677883</p>
         <div className="flex items-center justify-center gap-5 text-sm mb-6">
