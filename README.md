@@ -22,7 +22,7 @@ app/
   globals.css      ← tailwind + base styles
 
 components/
-  BookingButton.tsx  ← reusable Calendly CTA button
+  BookingButton.tsx  ← reusable booking CTA button
   LeadForm.tsx       ← lead capture form with validation
 ```
 
@@ -49,15 +49,15 @@ await fetch('https://formspree.io/f/YOUR_FORM_ID', {
 
 ---
 
-## Calendly Link
+## Booking link
 
-The Calendly URL is set once in `lib/booking.ts`:
+The booking URL is set once in `lib/booking.ts`:
 
 ```ts
-export const CALENDLY_URL = 'https://calendly.com/fullstackservicesllc/30min'
+export const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1F2KBEC6HLRLqea4V0yY4sYpUlV3_37HusQeue5f8-sAUmbjiQaknMXqGL-qc3VC07LFBHdmKe'
 ```
 
-Change it there to update both embedded calendars and all direct Calendly links.
+Change it there to update the embedded appointment page and every direct booking link. The embed adds `?gv=true`.
 
 ---
 

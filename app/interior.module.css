@@ -52,7 +52,6 @@
 .strategy form :is(input,select):focus { outline: 2px solid #91472d; outline-offset: 2px; }
 .strategy form button { min-height: 52px; }
 .strategy form button:disabled { cursor: wait; }
-.strategy :global(.calendly-inline-widget) { min-width: 0 !important; width: 100%; }
 .reading > article, .legal > article { width: 100%; max-width: 840px; margin-inline: auto; padding: 48px 40px 56px; }
 .interior :global(.article) { color: #495748; font-size: 16px; line-height: 1.85; }
 .interior :global(.article) > h1 { color: #1b332a; font-size: clamp(36px,4.3vw,54px); line-height: 1.12; margin-bottom: 24px; }

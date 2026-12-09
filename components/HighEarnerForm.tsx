@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 interface Props {
-  calendlyUrl: string
+  bookingUrl: string
 }
 
 const incomeRanges = [
@@ -94,7 +94,7 @@ const initialState: FormState = {
   realEstate: '',
 }
 
-export default function HighEarnerForm({ calendlyUrl }: Props) {
+export default function HighEarnerForm({ bookingUrl }: Props) {
   const [form, setForm] = useState<FormState>(initialState)
   const [selectedConcerns, setSelectedConcerns] = useState<string[]>([])
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -209,7 +209,7 @@ export default function HighEarnerForm({ calendlyUrl }: Props) {
           opportunities exist within your current retirement, tax, and wealth structure.
         </p>
         <a
-          href={calendlyUrl}
+          href={bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block bg-[#C9A84C] text-[#1A1A2E] font-bold px-8 py-4 rounded-xl hover:bg-[#E8C97A] transition-colors text-lg"
