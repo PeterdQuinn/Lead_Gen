@@ -6,12 +6,13 @@ export default function SiteNav() {
     <nav className={styles.navigation} aria-label="Main navigation">
       <a href="/" className={styles.brand}>
         <span>Quinn <em>Consulting</em></span>
-        <small>Living benefits · Wealth strategy</small>
+        <small>Veterans only · NPN 21677883</small>
       </a>
       <div className={styles.navLinks}>
-        <a href="/iul">Guides</a>
-        <a href="/high-income-strategy#assessment">Assessment</a>
-        <a href={BOOKING_PATH} className={styles.book}>Schedule a conversation ↗</a>
+        <a href="/#protect">Protect</a>
+        <a href="/#team">Join the team</a>
+        <a href="/#compare">SGLI &amp; VGLI</a>
+        <a href={BOOKING_PATH} className={styles.book}>Book a call</a>
       </div>
     </nav>
   )
