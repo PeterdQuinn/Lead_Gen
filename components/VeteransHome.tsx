@@ -113,7 +113,7 @@ export default function VeteransHome() {
   return (
     <main className={styles.home}>
       <section className={styles.hero}>
-        <SiteNav tone="navy" />
+        <SiteNav tone="forest" />
         <div className={styles.heroInner}>
           <div>
             <p className={styles.kicker}>Veterans only · Mesa, Arizona</p>

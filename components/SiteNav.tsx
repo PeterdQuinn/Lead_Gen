@@ -1,10 +1,10 @@
 import { BOOKING_PATH } from '../lib/booking'
 import styles from './SiteNav.module.css'
 
-export default function SiteNav({ tone = 'ivory' }: { tone?: 'ivory' | 'navy' }) {
+export default function SiteNav({ tone = 'ivory' }: { tone?: 'ivory' | 'forest' }) {
   return (
     <nav
-      className={`${styles.navigation} ${tone === 'navy' ? styles.navy : ''}`}
+      className={`${styles.navigation} ${tone === 'forest' ? styles.forest : ''}`}
       aria-label="Main navigation"
     >
       <a href="/" className={styles.brand}>

@@ -30,42 +30,42 @@
 }
 @media(prefers-reduced-motion:reduce) { .navigation a { transition: none; } }
 
-/* Navy bar used on the Veterans Only hero. Ivory text, brass book button. */
-.navy {
+/* Forest bar used on the Veterans Only hero. Ivory text, brass book button. */
+.forest {
   max-width: 1120px;
   flex-wrap: wrap;
   padding: 24px 20px 8px;
-  color: #fffbf2;
+  color: #fffaf0;
 }
-.navy .brand > span {
-  color: #fffbf2;
-  font-family: var(--font-sans), Arial, sans-serif;
+.forest .brand > span {
+  color: #fffaf0;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   line-height: 1.15;
 }
-.navy .brand em { color: #f0d48a; }
-.navy .brand small {
+.forest .brand em { color: #e7c68f; }
+.forest .brand small {
   margin-top: 6px;
-  color: #fffbf2;
+  color: #fffaf0;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.4;
   text-transform: none;
 }
-.navy .navLinks a {
-  color: #fffbf2;
+.forest .navLinks a {
+  color: #fffaf0;
   font-size: 18px;
   font-weight: 700;
   min-height: 52px;
 }
-.navy .navLinks a:hover { color: #f0d48a; }
-.navy .navLinks .book {
-  background: #e2b656;
-  color: #0b1c33;
-  border: 3px solid #e2b656;
+.forest .navLinks a:hover { color: #e7c68f; }
+.forest .navLinks .book {
+  background: #d8b985;
+  color: #1b332a;
+  border: 3px solid #d8b985;
   border-radius: 8px;
   font-size: 18px;
   font-weight: 800;
@@ -73,37 +73,37 @@
   min-height: 56px;
   padding: 14px 18px;
 }
-.navy .navLinks .book:hover { background: #f0d48a; color: #0b1c33; }
-.navy a:focus-visible {
-  outline: 3px solid #101820;
+.forest .navLinks .book:hover { background: #e7c68f; color: #1b332a; }
+.forest a:focus-visible {
+  outline: 3px solid #1b332a;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px #f0d48a;
+  box-shadow: 0 0 0 6px #e7c68f;
 }
 @media (max-width: 720px) {
-  .navy.navigation { padding: 20px 16px 8px; gap: 14px; }
-  .navy .navLinks {
+  .forest.navigation { padding: 20px 16px 8px; gap: 14px; }
+  .forest .navLinks {
     display: grid;
     grid-template-columns: 1fr 1fr;
     width: 100%;
     gap: 10px;
   }
-  .navy .navLinks a {
+  .forest .navLinks a {
     justify-content: center;
     min-height: 56px;
     padding: 10px 8px;
-    border: 3px solid #f0d48a;
+    border: 3px solid #e7c68f;
     border-radius: 8px;
     text-align: center;
   }
-  .navy .navLinks a:nth-child(3),
-  .navy .navLinks .book {
+  .forest .navLinks a:nth-child(3),
+  .forest .navLinks .book {
     grid-column: 1 / -1;
     margin-left: 0;
   }
-  .navy .navLinks .book {
-    border-color: #e2b656;
+  .forest .navLinks .book {
+    border-color: #d8b985;
   }
 }
 @media (min-width: 900px) {
-  .navy.navigation { padding: 28px 40px 4px; }
+  .forest.navigation { padding: 28px 40px 4px; }
 }
