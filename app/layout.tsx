@@ -18,17 +18,16 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.peterdquinn.com'),
-  title: 'Peter Quinn | Licensed Insurance Broker, Mesa, AZ',
+  title: 'Peter Quinn | Veterans Only Insurance, Mesa, AZ',
   description:
-    'Talk with Peter Quinn, a licensed insurance broker, about protecting your family and planning your future. Living benefits may be available while you are living. Guarantees depend on the policy and the issuing carrier. Book a free 30 minute call.',
-  alternates: { canonical: '/' },
+    'Peter Quinn, NPN 21677883, is an independent broker in Mesa, Arizona helping veterans, active service members, and military families. Coverage, rates, and living benefits depend on underwriting, state availability, and the issuing carrier. Not affiliated with the VA.',
   openGraph: {
-    title: 'Peter Quinn | Licensed Insurance Broker',
+    title: 'Peter Quinn | Veterans Only Insurance',
     description:
-      'Talk with a licensed insurance broker about protecting your family and planning your future. Book a free 30 minute call.',
+      'Independent insurance broker for veteran families. NPN 21677883, Mesa, Arizona. Not affiliated with the VA or the U.S. government.',
     type: 'website',
     url: 'https://www.peterdquinn.com',
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Peter Quinn, licensed insurance broker in Mesa, Arizona' }],
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Peter Quinn, independent insurance broker for veteran families in Mesa, Arizona' }],
   },
   twitter: {
     card: 'summary_large_image',

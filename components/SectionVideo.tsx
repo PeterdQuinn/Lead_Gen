@@ -35,7 +35,7 @@ export default function SectionVideo() {
   }
 
   return (
-    <div className="relative mt-10 md:mt-12 rounded-3xl overflow-hidden ring-2 ring-[#C9A84C]/40 shadow-2xl shadow-[#C9A84C]/10 bg-black">
+    <div className="relative mt-10 md:mt-12 overflow-hidden bg-[#14261e] shadow-[0_0_0_1px_rgba(216,185,133,0.45)]">
       <video
         ref={videoRef}
         src="/intro.mp4"
@@ -50,7 +50,7 @@ export default function SectionVideo() {
       {muted && (
         <button
           onClick={toggleMute}
-          className="absolute top-4 right-4 inline-flex items-center gap-2 font-bold text-sm md:text-base px-5 py-3 rounded-xl bg-[#C9A84C] text-[#0A1428] hover:bg-[#E8C97A] animate-pulse shadow-2xl shadow-[#C9A84C]/40 transition-all"
+          className="absolute top-4 right-4 inline-flex items-center gap-2 font-semibold text-sm md:text-base px-5 py-3 bg-[#d8b985] text-[#1b332a] hover:bg-[#e8cfa5] transition-colors"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M11 5L6 9H2v6h4l5 4V5z" />

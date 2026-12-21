@@ -1,35 +1,26 @@
-// On a phone the Google appointment iframe often stays blank, and the chat
-// bubble sits on top of it. Mobile visitors get a full-width button instead.
-// Desktop keeps the embedded scheduler.
+import { BOOKING_HOURS } from '../lib/booking'
+import styles from './BookingEmbed.module.css'
+
+// Desktop and mobile both get the embedded appointment page and a direct
+// link. The button is the reliable path when the iframe is slow or blank.
 export default function BookingEmbed({ url }: { url: string }) {
   const embedUrl = new URL(url)
   embedUrl.searchParams.set('gv', 'true')
 
   return (
-    <div>
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex md:hidden w-full items-center justify-center rounded-xl bg-[#C9A84C] px-6 py-4 text-center text-base font-bold text-[#0A1428] hover:bg-[#E8C97A]"
-      >
-        Book your free 30 minute call
+    <div className={styles.wrap}>
+      <a className={styles.fallback} href={url} target="_blank" rel="noopener noreferrer">
+        Open the scheduling page
       </a>
-      <div className="hidden md:block">
-        <iframe
-          src={embedUrl.toString()}
-          title="Insurance Strategy Call with Peter Quinn"
-          width="100%"
-          height={700}
-          style={{ display: 'block', width: '100%', minWidth: 0, border: 0, background: '#fffdf8' }}
-        />
-      </div>
-      <p style={{ marginTop: 16, textAlign: 'center', fontSize: 13 }}>
-        Prefer a separate window?{' '}
-        <a href={url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', textUnderlineOffset: 4 }}>
-          Book a call
-        </a>
+      <p className={styles.hours}>
+        {BOOKING_HOURS}. A complimentary 30-minute call. If the calendar below does not load, use the button.
       </p>
+      <iframe
+        src={embedUrl.toString()}
+        title="Book a 30-minute call with Peter Quinn, weekdays 3:30 to 7:00 PM MST"
+        className={styles.frame}
+        loading="lazy"
+      />
     </div>
   )
 }
