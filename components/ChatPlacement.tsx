@@ -2,11 +2,10 @@
 
 import { useEffect } from 'react'
 
-const BUBBLE_BOTTOM = '100px'
-const PROMPT_BOTTOM = '168px'
-
 function placeWidget() {
   const mobile = window.innerWidth < 768
+  const bar = document.querySelector('[data-booking-bar]')
+  const barHeight = mobile && bar instanceof HTMLElement ? Math.ceil(bar.getBoundingClientRect().height) : 0
   const roots: ParentNode[] = [document]
   const hosts = document.querySelectorAll('chat-widget')
   hosts.forEach((host) => {
@@ -15,20 +14,25 @@ function placeWidget() {
 
   for (const root of roots) {
     const bubble = root.querySelector('#lc_text-widget--btn')
-    const prompt = root.querySelector('#lc_text-widget')
-    for (const node of [bubble, prompt]) {
+    const widget = root.querySelector('#lc_text-widget')
+    const greeting = root.querySelector('.lc_text-widget--prompt')
+    // The welcome bubble covers the story and the qualifier on a phone.
+    // Keep the chat button. Hide only the greeting until the visitor opens chat.
+    if (greeting instanceof HTMLElement) {
+      if (mobile) greeting.style.setProperty('display', 'none', 'important')
+      else greeting.style.removeProperty('display')
+    }
+    for (const node of [bubble, widget]) {
       if (!(node instanceof HTMLElement)) continue
-      if (mobile) {
-        node.style.setProperty('bottom', node.id === 'lc_text-widget--btn' ? BUBBLE_BOTTOM : PROMPT_BOTTOM, 'important')
-      } else {
-        node.style.removeProperty('bottom')
-      }
+      if (barHeight > 0) node.style.setProperty('bottom', `${barHeight + 12}px`, 'important')
+      else node.style.removeProperty('bottom')
     }
   }
 }
 
 // The LeadConnector chat lives in a shadow root, so page CSS cannot reach it.
-// On a phone, lift the bubble and the prompt above the booking bar.
+// On a phone, hide the greeting so it does not cover the page, and lift the
+// chat button above the booking bar while that bar is on screen.
 export default function ChatPlacement() {
   useEffect(() => {
     placeWidget()

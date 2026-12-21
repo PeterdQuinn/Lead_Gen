@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import {
   AGE_BRACKETS,
+  LICENSED_STATES_LINE,
   PROTECT_GOALS,
   PROTECT_SERVICE,
   TEAM_INTERESTS,
@@ -54,7 +55,7 @@ const PROTECT_STEPS: Step[] = [
   {
     kind: 'state',
     prompt: 'Which state do you live in?',
-    hint: 'Peter is licensed in five states. If he cannot discuss coverage where you live, he will say so on the call.',
+    hint: `Peter is licensed in ${LICENSED_STATES_LINE}. If he cannot discuss coverage where you live, he will say so on the call.`,
   },
 ]
 
@@ -76,7 +77,7 @@ const TEAM_STEPS: Step[] = [
   {
     kind: 'state',
     prompt: 'Which state do you live in?',
-    hint: 'Licensing is by state. Peter will tell you whether he can bring you onto the team from where you live.',
+    hint: `Peter is licensed in ${LICENSED_STATES_LINE}. He will tell you whether he can bring you onto the team from where you live.`,
   },
 ]
 
@@ -108,6 +109,7 @@ export default function Qualifier({
   onComplete: (result: QualifierResult) => void
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const controlsRef = useRef<HTMLDivElement>(null)
   const firstFocus = useRef(true)
   const stateFieldId = useId()
   const [phase, setPhase] = useState<'choose' | 'questions' | 'done'>('choose')
@@ -130,7 +132,12 @@ export default function Qualifier({
       firstFocus.current = false
       return
     }
-    headingRef.current?.focus()
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    controlsRef.current?.scrollIntoView({
+      behavior: reduce ? 'auto' : 'smooth',
+      block: 'center',
+    })
+    headingRef.current?.focus({ preventScroll: true })
   }, [phase, stepIndex, track])
 
   function reset() {
@@ -215,6 +222,7 @@ export default function Qualifier({
           </div>
           <p className={styles.note}>{step.hint}</p>
 
+          <div ref={controlsRef}>
           {step.kind === 'choice' ? (
             <div className={styles.choices}>
               {step.options.map((option) => (
@@ -258,7 +266,7 @@ export default function Qualifier({
                 ))}
               </select>
               <button type="submit" className={styles.button} disabled={!stateName}>
-                See the call brief and book
+                {stateName ? 'See the call brief and book' : 'Select your state to continue'}
               </button>
             </form>
           )}
@@ -266,6 +274,7 @@ export default function Qualifier({
           <button type="button" className={styles.ghost} onClick={() => (stepIndex === 0 ? reset() : setStepIndex(stepIndex - 1))}>
             Back
           </button>
+          </div>
         </div>
       )}
 

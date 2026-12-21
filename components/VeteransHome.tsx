@@ -16,6 +16,7 @@ import {
   VALIFE_COUNT,
   VETERAN_AGE_LABEL,
   VETERAN_AGE_SHARE,
+  LICENSED_STATES_LINE,
   VETERAN_COUNT,
   VETERAN_COUNT_LABEL,
   VGLI_COUNT,
@@ -111,22 +112,26 @@ export default function VeteransHome() {
 
   return (
     <main className={styles.home}>
-      <SiteNav />
-
       <section className={styles.hero}>
+        <SiteNav tone="navy" />
         <div className={styles.heroInner}>
           <div>
             <p className={styles.kicker}>Veterans only · Mesa, Arizona</p>
             <h1>Built by a Veteran Family, For Veteran Families</h1>
             <p className={styles.lede}>
-              Peter’s mother, father, and family are veterans. His father is a quadriplegic wounded veteran.
-              Peter has volunteered with Paralyzed Veterans of America since he was 16. Friends of his have
-              served, and friends of his are serving now. He has owned his own life insurance policy since
-              he was 18, later 1035-exchanged into an IUL.
+              Peter’s entire family served in the military. His uncles served in multiple wars, and family
+              members died of war-related causes. His mother is a service-connected disabled veteran. His
+              father is a disabled veteran who was part of Paralyzed Veterans of America.
             </p>
             <p className={styles.lede}>
-              He shops 40+ A-rated carriers through The Alliance so veterans see their real options, instead
-              of being stuck with one carrier or with coverage that expires.
+              Peter has volunteered helping homeless and disabled veterans since age 18. He still has past
+              and current friends serving. He has owned his own life insurance policy since age 18,
+              1035-exchanged into an IUL.
+            </p>
+            <p className={styles.lede}>
+              Independent broker with The Alliance in Mesa, Arizona. NPN 21677883. Licensed in{' '}
+              {LICENSED_STATES_LINE}. He shops 40+ A-rated carriers so veterans see their real options,
+              instead of being stuck with one carrier or with coverage that expires.
             </p>
             <div className={styles.actions}>
               <a className={styles.button} href="#qualifier">
@@ -162,9 +167,9 @@ export default function VeteransHome() {
             <strong>Mesa, Arizona</strong>
             <span>Home base</span>
           </li>
-          <li>
-            <strong>5 states</strong>
-            <span>Where Peter is licensed</span>
+          <li className={styles.trustWide}>
+            <strong>Licensed in 5 states</strong>
+            <span>{LICENSED_STATES_LINE}</span>
           </li>
           <li>
             <strong>40+ A-rated carriers</strong>
@@ -180,33 +185,48 @@ export default function VeteransHome() {
         <div className={styles.storyGrid}>
           <div>
             <p className={styles.kicker}>Why veterans only</p>
-            <h2 id="story-title">The work comes from his own family.</h2>
+            <h2 id="story-title">His whole family served.</h2>
             <p className={styles.intro}>
-              Peter Quinn is a dad in Mesa who also works in special education. The practice is for veterans,
-              people on active duty, and military families who want protection looked at by someone who is
-              not tied to a single carrier.
+              Peter Quinn is a dad in Mesa, Arizona, and he also works in special education. The practice is
+              for veterans, people on active duty, and military families who want protection looked at by
+              someone who is not tied to a single carrier.
             </p>
           </div>
           <ul className={styles.facts}>
             <li>
-              <b>Family</b>
-              <span>His mother, his father, and his family are veterans.</span>
+              <b>Entire family</b>
+              <span>
+                The entire family served in the military. Uncles served in multiple wars. Family members
+                died of war-related causes.
+              </span>
+            </li>
+            <li>
+              <b>His mother</b>
+              <span>A service-connected disabled veteran.</span>
             </li>
             <li>
               <b>His father</b>
-              <span>His father, also named Peter Quinn, is a quadriplegic wounded veteran.</span>
+              <span>A disabled veteran who was part of Paralyzed Veterans of America.</span>
             </li>
             <li>
-              <b>Since 16</b>
-              <span>He has volunteered with Paralyzed Veterans of America since age 16.</span>
+              <b>Since age 18</b>
+              <span>
+                Peter has volunteered helping homeless and disabled veterans since age 18. He still has past
+                and current friends serving.
+              </span>
             </li>
             <li>
-              <b>Friends</b>
-              <span>Past and current friends are serving, or have served.</span>
+              <b>His own policy</b>
+              <span>
+                He has owned his own life insurance policy since age 18, 1035-exchanged into an IUL.
+              </span>
             </li>
             <li>
-              <b>Since 18</b>
-              <span>He has owned his own policy since age 18, later 1035-exchanged into an IUL.</span>
+              <b>Licensed</b>
+              <span>
+                {LICENSED_STATES_LINE}. NPN 21677883. Mesa, Arizona. Independent broker with The Alliance,
+                shopping 40+ A-rated carriers.
+              </span>
             </li>
           </ul>
         </div>
@@ -217,7 +237,7 @@ export default function VeteransHome() {
       <section id="compare" className={styles.compare} aria-labelledby="compare-title">
         <div className={styles.compareInner}>
           <p className={styles.kicker}>SGLI, VGLI, and VALife</p>
-          <h2 id="compare-title">What the published numbers actually say.</h2>
+          <h2 id="compare-title">SGLI ends. VGLI steps up every five years.</h2>
           <p className={styles.intro}>
             These are verified program facts, shown so a veteran can see the shape of SGLI and VGLI before a
             conversation. They are not a private quote, and they are not a promise that another policy will
@@ -252,35 +272,27 @@ export default function VeteransHome() {
                 VALife is capped at {VALIFE_CAP}. VGLI for {SGLI_FACE} jumps every five years. Age bands that
                 were not in this verified set are not shown.
               </p>
-              <div className={styles.tableWrap}>
-                <table>
-                  <caption className={styles.srOnly}>
-                    Verified VGLI monthly premium for {SGLI_FACE}. Zero cash value. Zero living benefits.
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Age</th>
-                      <th scope="col">VGLI {SGLI_FACE}</th>
-                      <th scope="col">Cash value</th>
-                      <th scope="col">Living benefits</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {VGLI_RATES.map((row) => (
-                      <tr key={row.age}>
-                        <th scope="row">{row.age}</th>
-                        <td>{row.premium}</td>
-                        <td>None</td>
-                        <td>None</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className={styles.tableNote}>
-                Verified VGLI monthly premium for {SGLI_FACE}. Zero cash value. Zero living benefits. On a
-                small screen, swipe the table to see every column.
+              <h3 className={styles.rateHeading}>VGLI for {SGLI_FACE}</h3>
+              <p className={styles.rateLegend}>
+                Verified monthly premium. Zero cash value. Zero living benefits.
               </p>
+              <ul className={styles.rateCards}>
+                {VGLI_RATES.map((row) => (
+                  <li key={row.age} className={styles.rateCard}>
+                    <p className={styles.rateAge}>Age {row.age}</p>
+                    <p className={styles.ratePremium}>{row.premium}</p>
+                    <p className={styles.rateMeta}>
+                      <b>{SGLI_FACE} VGLI</b>
+                    </p>
+                    <p className={styles.rateMeta}>
+                      Cash value <b>None</b>
+                    </p>
+                    <p className={styles.rateMeta}>
+                      Living benefits <b>None</b>
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className={styles.private}>
@@ -364,19 +376,19 @@ export default function VeteransHome() {
           <aside className={styles.brief} aria-label="What this call will cover">
             <p className={styles.kicker}>{call.title}</p>
             <p className={styles.summary}>{call.summary}</p>
+            <div className={styles.briefActions}>
+              <a className={styles.button} href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                Open Peter’s calendar
+              </a>
+              <a className={styles.buttonQuiet} href="#qualifier">
+                Change answers
+              </a>
+            </div>
             <ol>
               {call.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ol>
-            <div className={styles.briefActions}>
-              <a className={styles.button} href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                Open Peter’s calendar
-              </a>
-              <a className={styles.link} href="#qualifier">
-                Change answers
-              </a>
-            </div>
           </aside>
         )}
 
@@ -411,8 +423,8 @@ export default function VeteransHome() {
           <p className={styles.place}>Veterans only · Mesa, Arizona</p>
           <p className={styles.npn}>NPN 21677883</p>
           <p className={styles.legal}>
-            Licensed independent broker through The Alliance. Licensed in five states. Shops 40+ A-rated
-            carriers where appointed.
+            Licensed independent broker with The Alliance. Licensed in {LICENSED_STATES_LINE}. Shops 40+
+            A-rated carriers where appointed. NPN 21677883. Mesa, Arizona.
           </p>
           <div className={styles.footerLinks}>
             <a
@@ -446,7 +458,7 @@ export default function VeteransHome() {
       </footer>
 
       {showSticky && (
-        <div className={styles.sticky}>
+        <div className={styles.sticky} data-booking-bar="">
           <a href="#qualifier">60-second qualifier</a>
           <a href="#schedule">Book a call</a>
         </div>
