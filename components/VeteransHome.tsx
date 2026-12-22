@@ -6,7 +6,11 @@ import SiteNav from './SiteNav'
 import SectionVideo from './SectionVideo'
 import BookingEmbed from './BookingEmbed'
 import Qualifier from './Qualifier'
+import VeteranGuide from './VeteranGuide'
+import VeteranReviewForm from './VeteranReviewForm'
 import { BOOKING_HOURS, BOOKING_URL } from '../lib/booking'
+import { trackCalendarOpened } from '../lib/meta'
+import { prefillFromQuiz, type ReviewPrefill } from '../lib/veteran-review'
 import {
   SGLI_FACE,
   SGLI_PREMIUM,
@@ -69,17 +73,24 @@ const FAQS = [
 export default function VeteransHome() {
   const [launch, setLaunch] = useState<{ track: Track; id: number } | null>(null)
   const [brief, setBrief] = useState<QualifierResult | null>(null)
+  const [prefill, setPrefill] = useState<{ values: ReviewPrefill; id: number } | null>(null)
   const [showSticky, setShowSticky] = useState(true)
   const pendingScroll = useRef(false)
 
   useEffect(() => {
-    const target = document.getElementById('schedule')
-    if (!target) return
-    const observer = new IntersectionObserver(
-      ([entry]) => setShowSticky(!entry.isIntersecting),
-      { threshold: 0.2 },
-    )
-    observer.observe(target)
+    // Hide the bar while the visitor is on the form or the calendar.
+    const onScreen = new Set<Element>()
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) onScreen.add(entry.target)
+        else onScreen.delete(entry.target)
+      }
+      setShowSticky(onScreen.size === 0)
+    }, { rootMargin: '-25% 0px -25% 0px' })
+    for (const id of ['review', 'schedule']) {
+      const target = document.getElementById(id)
+      if (target) observer.observe(target)
+    }
     return () => observer.disconnect()
   }, [])
 
@@ -94,6 +105,17 @@ export default function VeteransHome() {
     document.getElementById('schedule-title')?.focus({ preventScroll: true })
   }, [brief])
 
+  // Runs after the quiz moves focus, so the form is where the visitor lands.
+  useEffect(() => {
+    if (!prefill) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById('review')?.scrollIntoView({
+      behavior: reduce ? 'auto' : 'smooth',
+      block: 'start',
+    })
+    document.getElementById('review-title')?.focus({ preventScroll: true })
+  }, [prefill])
+
   function openQualifier(track: Track) {
     setLaunch({ track, id: Date.now() })
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -103,8 +125,14 @@ export default function VeteransHome() {
     })
   }
 
+  function requestReview(values: ReviewPrefill) {
+    setPrefill({ values, id: Date.now() })
+  }
+
   function handleComplete(result: QualifierResult) {
-    pendingScroll.current = true
+    // Family answers go to the review form, which asks how to reach them.
+    if (result.track === 'protect') requestReview(prefillFromQuiz(result))
+    else pendingScroll.current = true
     setBrief(result)
   }
 
@@ -134,8 +162,8 @@ export default function VeteransHome() {
               instead of being stuck with one carrier or with coverage that expires.
             </p>
             <div className={styles.actions}>
-              <a className={styles.button} href="#qualifier">
-                Start the 60-second qualifier
+              <a className={styles.button} href="#review">
+                Request my free coverage review
               </a>
               <a className={styles.buttonSecondary} href="#schedule">
                 Book a complimentary 30-minute call
@@ -180,6 +208,9 @@ export default function VeteransHome() {
           Not affiliated with or endorsed by the U.S. Department of Veterans Affairs or the U.S. government.
         </p>
       </div>
+
+      <VeteranGuide onRequest={requestReview} />
+      <VeteranReviewForm prefill={prefill} />
 
       <section className={styles.section} aria-labelledby="story-title">
         <div className={styles.storyGrid}>
@@ -269,8 +300,8 @@ export default function VeteransHome() {
             <div>
               <p className={styles.intro}>
                 Only {VGLI_COUNT} veterans carry VGLI ({VGLI_SHARE}). Only {VALIFE_COUNT} carry VALife, and
-                VALife is capped at {VALIFE_CAP}. VGLI for {SGLI_FACE} jumps every five years. Age bands that
-                were not in this verified set are not shown.
+                VALife is capped at {VALIFE_CAP}. VGLI for {SGLI_FACE} jumps every five years. Every
+                age band is in the cost guide above.
               </p>
               <h3 className={styles.rateHeading}>VGLI for {SGLI_FACE}</h3>
               <p className={styles.rateLegend}>
@@ -337,7 +368,7 @@ export default function VeteransHome() {
             <p>
               For active duty members separating soon, veterans, and military families. The qualifier asks
               about service status, the goal (replace SGLI or VGLI, mortgage protection, living benefits, or
-              IUL), age bracket, and state, then opens Peter’s calendar with a brief of the call.
+              IUL), age bracket, and state, then fills in your free coverage review for you.
             </p>
             <button type="button" className={styles.button} onClick={() => openQualifier('protect')}>
               Start the family qualifier
@@ -377,7 +408,7 @@ export default function VeteransHome() {
             <p className={styles.kicker}>{call.title}</p>
             <p className={styles.summary}>{call.summary}</p>
             <div className={styles.briefActions}>
-              <a className={styles.button} href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+              <a className={styles.button} href={BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={trackCalendarOpened}>
                 Open Peter’s calendar
               </a>
               <a className={styles.buttonQuiet} href="#qualifier">
@@ -459,7 +490,7 @@ export default function VeteransHome() {
 
       {showSticky && (
         <div className={styles.sticky} data-booking-bar="">
-          <a href="#qualifier">60-second qualifier</a>
+          <a href="#review">Free coverage review</a>
           <a href="#schedule">Book a call</a>
         </div>
       )}
