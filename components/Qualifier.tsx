@@ -187,14 +187,14 @@ export default function Qualifier({
       <h2 ref={headingRef} tabIndex={-1} id="qualifier-title">
         {phase === 'choose' && 'Two paths. About a minute.'}
         {phase === 'questions' && step?.prompt}
-        {phase === 'done' && 'Your call brief is ready.'}
+        {phase === 'done' && (track === 'protect' ? 'One step left.' : 'Your call brief is ready.')}
       </h2>
 
       {phase === 'choose' && (
         <>
           <p className={styles.note}>
             Tell Peter whether you want family coverage or a conversation about joining the team.
-            Either way, the last step opens his booking calendar.
+            Family coverage ends at your free review. Team opens his booking calendar.
           </p>
           <div className={styles.choose}>
             <button type="button" className={styles.track} onClick={() => begin('protect')}>
@@ -266,7 +266,11 @@ export default function Qualifier({
                 ))}
               </select>
               <button type="submit" className={styles.button} disabled={!stateName}>
-                {stateName ? 'See the call brief and book' : 'Select your state to continue'}
+                {!stateName
+                  ? 'Select your state to continue'
+                  : track === 'protect'
+                    ? 'Continue to my free review'
+                    : 'See the call brief and book'}
               </button>
             </form>
           )}
@@ -281,12 +285,14 @@ export default function Qualifier({
       {phase === 'done' && (
         <>
           <p className={styles.note}>
-            The scheduling section has a short brief of what the 30 minutes will cover, the embedded
-            calendar, and a button that opens Peter’s weekday schedule in its own window.
+            {track === 'protect'
+              ? 'Your answers are filled in on the review form. Add how Peter can reach you and send it.'
+              : `The scheduling section has a short brief of what the 30 minutes will cover, the embedded
+            calendar, and a button that opens Peter’s weekday schedule in its own window.`}
           </p>
           <div className={styles.doneActions}>
-            <a className={styles.button} href="#schedule">
-              Go to the calendar
+            <a className={styles.button} href={track === 'protect' ? '#review' : '#schedule'}>
+              {track === 'protect' ? 'Finish my free review' : 'Go to the calendar'}
             </a>
             <button type="button" className={styles.ghost} onClick={reset}>
               Start over

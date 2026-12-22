@@ -1,4 +1,7 @@
+'use client'
+
 import { BOOKING_HOURS } from '../lib/booking'
+import { trackCalendarOpened } from '../lib/meta'
 import styles from './BookingEmbed.module.css'
 
 // Desktop and mobile both get the embedded appointment page and a direct
@@ -9,7 +12,7 @@ export default function BookingEmbed({ url }: { url: string }) {
 
   return (
     <div className={styles.wrap}>
-      <a className={styles.fallback} href={url} target="_blank" rel="noopener noreferrer">
+      <a className={styles.fallback} href={url} target="_blank" rel="noopener noreferrer" onClick={trackCalendarOpened}>
         Open the scheduling page
       </a>
       <p className={styles.hours}>

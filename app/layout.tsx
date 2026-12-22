@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Bebas_Neue, DM_Sans } from 'next/font/google'
 import ChatPlacement from '../components/ChatPlacement'
+import MetaPixel from '../components/MetaPixel'
 import './globals.css'
 
 const bebas = Bebas_Neue({
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         {children}
         <ChatPlacement />
+        <MetaPixel />
         <Script
           id="leadconnector-chat"
           strategy="afterInteractive"
