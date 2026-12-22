@@ -16,6 +16,9 @@ export const VGLI_SHARE = '<3%'
 export const VALIFE_COUNT = '67,219'
 export const VALIFE_CAP = '$40k'
 
+export const LICENSED_STATES_LINE =
+  'Arizona, South Carolina, Virginia, Ohio, and Michigan'
+
 export const VGLI_RATES: { age: string; premium: string }[] = [
   { age: '30–34', premium: '$40/mo' },
   { age: '40–44', premium: '$70/mo' },
@@ -140,7 +143,7 @@ export function buildBrief(result: QualifierResult): CallBrief {
         separating
           ? 'The 120 days after separation, when $500k of SGLI at $26/mo ends. Replacement coverage is not guaranteed.'
           : 'Any SGLI, VGLI, or VALife you already have. VGLI has zero cash value and zero living benefits, and the $500k premium steps up every five years.',
-        `Age bracket ${result.ageBracket}, living in ${result.state}. Peter is licensed in five states and will confirm he can discuss coverage where you live.`,
+        `Age bracket ${result.ageBracket}, living in ${result.state}. Peter is licensed in ${LICENSED_STATES_LINE} and will confirm he can discuss coverage where you live.`,
         `What he can shop across 40+ A-rated carriers through The Alliance, with ${result.goal} first: level private coverage, mortgage protection, living benefits for a covered critical, chronic, or terminal illness, and indexed universal life.`,
         'No private premium is quoted on this page or promised on the call. Coverage, rates, and living benefits depend on underwriting, state availability, and the issuing carrier.',
       ],
@@ -153,7 +156,7 @@ export function buildBrief(result: QualifierResult): CallBrief {
     points: [
       `Who you are (${result.role}) and what you want: ${result.interest}.`,
       'What it is like to build a flexible career on Peter’s Alliance team, shopping 40+ A-rated carriers for veteran families.',
-      `You live in ${result.state}. Licensing is by state, and Peter will tell you whether he can bring you onto the team from there.`,
+      `You live in ${result.state}. Peter is licensed in ${LICENSED_STATES_LINE}. Licensing is by state, and he will tell you whether he can bring you onto the team from where you live.`,
       'This is a fit conversation, not a job offer. Income, appointments, and production results are not guaranteed.',
       'Thirty complimentary minutes, weekdays from 3:30 to 7:00 PM MST. You are not obligated to take a next step.',
     ],

@@ -9,6 +9,13 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 12px;
+    scroll-padding-bottom: 128px;
+  }
+}
+
 body {
   font-family: var(--font-sans);
   background: #f5f2e9;
@@ -149,14 +156,14 @@ main {
   border-bottom: none;
 }
 
-/* Keep the injected chat bubble above the mobile booking bar. */
+/* Keep the injected chat under the mobile booking bar. Bottom offset is set
+   in ChatPlacement only while that bar is on screen. */
 @media (max-width: 767px) {
   iframe[title*='chat' i],
   iframe[title*='Chat'],
   [class*='lc_text'],
   [id*='chat-widget'],
   chat-widget {
-    bottom: 108px !important;
     z-index: 40 !important;
   }
 }

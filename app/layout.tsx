@@ -12,7 +12,7 @@ const bebas = Bebas_Neue({
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-sans',
 })
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.peterdquinn.com'),
   title: 'Peter Quinn | Veterans Only Insurance, Mesa, AZ',
   description:
-    'Peter Quinn, NPN 21677883, is an independent broker in Mesa, Arizona helping veterans, active service members, and military families. Coverage, rates, and living benefits depend on underwriting, state availability, and the issuing carrier. Not affiliated with the VA.',
+    'Peter Quinn, NPN 21677883, is an independent broker in Mesa, Arizona, licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan. He helps veterans, active service members, and military families. Coverage depends on underwriting, state availability, and the issuing carrier. Not affiliated with the VA.',
   openGraph: {
     title: 'Peter Quinn | Veterans Only Insurance',
     description:

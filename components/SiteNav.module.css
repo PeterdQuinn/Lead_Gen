@@ -29,3 +29,81 @@
   .navLinks .book { margin-left: auto; padding: 12px 16px; }
 }
 @media(prefers-reduced-motion:reduce) { .navigation a { transition: none; } }
+
+/* Forest bar used on the Veterans Only hero. Ivory text, brass book button. */
+.forest {
+  max-width: 1120px;
+  flex-wrap: wrap;
+  padding: 24px 20px 8px;
+  color: #fffaf0;
+}
+.forest .brand > span {
+  color: #fffaf0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.forest .brand em { color: #e7c68f; }
+.forest .brand small {
+  margin-top: 6px;
+  color: #fffaf0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-transform: none;
+}
+.forest .navLinks a {
+  color: #fffaf0;
+  font-size: 18px;
+  font-weight: 700;
+  min-height: 52px;
+}
+.forest .navLinks a:hover { color: #e7c68f; }
+.forest .navLinks .book {
+  background: #d8b985;
+  color: #1b332a;
+  border: 3px solid #d8b985;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  min-height: 56px;
+  padding: 14px 18px;
+}
+.forest .navLinks .book:hover { background: #e7c68f; color: #1b332a; }
+.forest a:focus-visible {
+  outline: 3px solid #1b332a;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #e7c68f;
+}
+@media (max-width: 720px) {
+  .forest.navigation { padding: 20px 16px 8px; gap: 14px; }
+  .forest .navLinks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 10px;
+  }
+  .forest .navLinks a {
+    justify-content: center;
+    min-height: 56px;
+    padding: 10px 8px;
+    border: 3px solid #e7c68f;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .forest .navLinks a:nth-child(3),
+  .forest .navLinks .book {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+  .forest .navLinks .book {
+    border-color: #d8b985;
+  }
+}
+@media (min-width: 900px) {
+  .forest.navigation { padding: 28px 40px 4px; }
+}
