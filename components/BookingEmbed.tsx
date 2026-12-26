@@ -17,7 +17,7 @@ export default function BookingEmbed({ url = BOOKING_URL }: { url?: string }) {
         Open calendar in new tab
       </a>
       <p className={styles.hours}>
-        Free 30 minute review or recruiting call. If the calendar below does not load, use the button.
+        Free 30 minute review or recruiting call. On a phone, tap a date to see times. If the calendar below does not load, use the button.
       </p>
       <iframe
         id={frameId}

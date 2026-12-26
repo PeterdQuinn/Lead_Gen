@@ -72,11 +72,19 @@
 }
 
 .hero h1 {
-  margin: 8px 0 20px;
+  margin: 8px 0 16px;
   max-width: 12em;
   color: var(--ivory);
   font-size: clamp(44px, 8vw, 72px);
   line-height: 1.08;
+}
+
+.hero .actions {
+  margin-top: 8px;
+}
+
+.hero .lede {
+  margin-top: 18px;
 }
 
 .lede {
@@ -373,7 +381,7 @@
 .schedule {
   max-width: 920px;
   margin: 0 auto;
-  padding: 24px 20px 64px;
+  padding: 24px 20px 120px;
   scroll-margin-top: 16px;
 }
 

@@ -46,14 +46,6 @@ export default function PlaybookLanding() {
           <div>
             <p className={styles.kicker}>Veterans and military families</p>
             <h1>The Veteran Family Playbook</h1>
-            <p className={styles.lede}>
-              How veteran families actually use life insurance while alive. A free 5 page guide from
-              Peter D. Quinn, Independent Licensed Insurance Broker in Mesa, Arizona.
-            </p>
-            <p className={styles.lede}>
-              I am an independent broker. I am not the VA, and I am not the government. If there is a
-              free benefit you earned from the VA or the state, you should know about it and use it first.
-            </p>
             <div className={styles.actions}>
               <a className={styles.button} href={PLAYBOOK_PDF}>
                 Get the 5 page guide
@@ -64,6 +56,14 @@ export default function PlaybookLanding() {
             </div>
             <p className={styles.fine}>
               The PDF opens right away. NPN 21677883. Call or text <span>480 781 8033</span>.
+            </p>
+            <p className={styles.lede}>
+              How veteran families actually use life insurance while alive. A free 5 page guide from
+              Peter D. Quinn, Independent Licensed Insurance Broker in Mesa, Arizona.
+            </p>
+            <p className={styles.lede}>
+              I am an independent broker. I am not the VA, and I am not the government. If there is a
+              free benefit you earned from the VA or the state, you should know about it and use it first.
             </p>
           </div>
           <div className={styles.portrait}>
