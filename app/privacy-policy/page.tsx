@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
         <h2>How we use information</h2>
         <p>We use submitted information to respond to inquiries, schedule consultations, prepare for requested reviews, provide requested resources, and improve our website and services. We do not sell or rent personal information or leads.</p>
         <h2>Service providers</h2>
-        <p>We use service providers such as GoHighLevel/LeadConnector, Google Calendar, and Web3Forms to provide chat, scheduling, contact management, and form delivery. Those providers process information according to their own privacy terms and our instructions.</p>
+        <p>We use service providers such as GoHighLevel/LeadConnector and Web3Forms to provide chat, scheduling, contact management, and form delivery. Those providers process information according to their own privacy terms and our instructions.</p>
         <p>We may use the Meta Pixel to measure whether our Facebook and Instagram ads lead to inquiries. It tells Meta that a page was viewed, a request was sent, or the calendar was opened, along with standard browser and device details. We do not send Meta your form answers, name, email, or phone number.</p>
         <h2>Text messages and email</h2>
         <p>We do not share mobile numbers or text message consent with third parties for their own marketing.</p>

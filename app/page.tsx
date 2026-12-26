@@ -5,7 +5,7 @@ import JsonLd from '../components/seo/JsonLd'
 export const metadata: Metadata = {
   title: 'Veterans Only Life Insurance | Peter Quinn, Mesa AZ',
   description:
-    'Built by a veteran family for veteran families. Peter Quinn, NPN 21677883, is licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan and shops 40+ A-rated carriers through The Alliance. Compare published SGLI and VGLI facts, then book a complimentary 30-minute call, weekdays 3:30–7:00 PM MST. Not affiliated with the VA.',
+    'Built by a veteran family for veteran families. Peter Quinn, NPN 21677883, is licensed in Arizona, South Carolina, Virginia, Ohio, and Michigan and shops 40+ A-rated carriers through The Alliance. Get The Veteran Family Playbook, compare published SGLI and VGLI facts, then book a complimentary 30 minute call. Not affiliated with the VA.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Built by a Veteran Family, For Veteran Families',

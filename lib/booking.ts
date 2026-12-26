@@ -1,6 +1,7 @@
-// Shared address for every scheduling link and the embedded appointment page.
-// Weekday hours are the published appointment window for this schedule.
+// Shared address for every scheduling link and the embedded booking calendar.
 export const BOOKING_URL =
-  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1F2KBEC6HLRLqea4V0yY4sYpUlV3_37HusQeue5f8-sAUmbjiQaknMXqGL-qc3VC07LFBHdmKe'
+  'https://api.leadconnectorhq.com/widget/bookings/quinn-consulting-call'
 export const BOOKING_PATH = '/#schedule'
-export const BOOKING_HOURS = 'Weekdays, 3:30–7:00 PM MST'
+export const BOOKING_HOURS = 'Weekdays, 3:30 to 7:00 PM MST'
+export const PLAYBOOK_PATH = '/playbook'
+export const PLAYBOOK_PDF = '/veteran-family-playbook.pdf'

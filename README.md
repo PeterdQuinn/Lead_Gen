@@ -54,10 +54,10 @@ await fetch('https://formspree.io/f/YOUR_FORM_ID', {
 The booking URL is set once in `lib/booking.ts`:
 
 ```ts
-export const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1F2KBEC6HLRLqea4V0yY4sYpUlV3_37HusQeue5f8-sAUmbjiQaknMXqGL-qc3VC07LFBHdmKe'
+export const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/bookings/quinn-consulting-call'
 ```
 
-Change it there to update the embedded appointment page and every direct booking link. The embed adds `?gv=true`.
+Change it there to update the embedded Quinn Consulting calendar and every direct booking link. The Veteran Family Playbook lives at `/playbook`, and the PDF is served from `/veteran-family-playbook.pdf`.
 
 ---
 

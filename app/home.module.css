@@ -249,6 +249,43 @@
   line-height: 1.6;
 }
 
+.playbookBand {
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 48px 20px;
+}
+
+.playbookInner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.playbookBand .kicker {
+  color: var(--brass-text);
+}
+
+.playbookBand h2 {
+  margin: 0 0 18px;
+  color: var(--ivory);
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.12;
+}
+
+.playbookBand .intro {
+  color: var(--ivory);
+}
+
+.playbookBand .buttonQuiet {
+  background: transparent;
+  color: var(--ivory);
+  border-color: var(--brass-text);
+}
+
+.playbookBand .buttonQuiet:hover {
+  background: var(--brass-text);
+  color: var(--forest);
+}
+
 .section {
   max-width: 1120px;
   margin: 0 auto;
@@ -1017,7 +1054,8 @@
     padding-right: 40px;
   }
 
-  .compare {
+  .compare,
+  .playbookBand {
     padding: 88px 40px;
   }
 

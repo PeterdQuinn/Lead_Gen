@@ -19,6 +19,7 @@
 .navLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
 .navLinks a { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; font-weight: 500; text-decoration: none; transition: background .2s, color .2s; }
 .navLinks a:hover { color: #91472d; }
+.navLinks .playbook { color: #1b332a; font-weight: 700; }
 .navLinks .book { background: #d8b985; color: #1b332a; border-radius: 4px; font-size: 13px; line-height: 1.6; font-weight: 600; padding: 16px 24px; }
 .navLinks .book:hover { background: #e8cfa5; color: #1b332a; }
 .navigation a:focus-visible { outline: 3px solid #a34c2d; outline-offset: 5px; }
@@ -62,6 +63,18 @@
   min-height: 52px;
 }
 .forest .navLinks a:hover { color: #e7c68f; }
+.forest .navLinks .playbook {
+  background: #d8b985;
+  color: #1b332a;
+  border: 3px solid #d8b985;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  min-height: 56px;
+  padding: 14px 18px;
+}
+.forest .navLinks .playbook:hover { background: #e7c68f; color: #1b332a; }
 .forest .navLinks .book {
   background: #d8b985;
   color: #1b332a;
@@ -95,11 +108,13 @@
     border-radius: 8px;
     text-align: center;
   }
-  .forest .navLinks a:nth-child(3),
+  .forest .navLinks .playbook,
+  .forest .navLinks a:nth-child(4),
   .forest .navLinks .book {
     grid-column: 1 / -1;
     margin-left: 0;
   }
+  .forest .navLinks .playbook,
   .forest .navLinks .book {
     border-color: #d8b985;
   }

@@ -16,7 +16,7 @@ export function trackInquiry() {
   send('track', 'Lead')
 }
 
-// Google Calendar does not tell the page when a booking is finished, so this
+// The booking calendar does not tell the page when a booking is finished, so this
 // records that the calendar was opened. It is not counted as a booking.
 export function trackCalendarOpened() {
   send('trackCustom', 'CalendarOpened')

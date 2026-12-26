@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
     { path: '/', priority: 1, changeFrequency: 'monthly' },
+    { path: '/playbook', priority: 0.95, changeFrequency: 'monthly' },
     { path: '/high-income-strategy', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/iul', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/iul/iul-vs-roth-ira', priority: 0.7, changeFrequency: 'monthly' },
