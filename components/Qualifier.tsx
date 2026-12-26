@@ -288,7 +288,7 @@ export default function Qualifier({
             {track === 'protect'
               ? 'Your answers are filled in on the review form. Add how Peter can reach you and send it.'
               : `The scheduling section has a short brief of what the 30 minutes will cover, the embedded
-            calendar, and a button that opens Peter’s weekday schedule in its own window.`}
+            calendar, and a button that opens Peter’s booking calendar in its own window.`}
           </p>
           <div className={styles.doneActions}>
             <a className={styles.button} href={track === 'protect' ? '#review' : '#schedule'}>

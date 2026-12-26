@@ -8,7 +8,7 @@ import BookingEmbed from './BookingEmbed'
 import Qualifier from './Qualifier'
 import VeteranGuide from './VeteranGuide'
 import VeteranReviewForm from './VeteranReviewForm'
-import { BOOKING_HOURS, BOOKING_URL } from '../lib/booking'
+import { BOOKING_HOURS, BOOKING_URL, PLAYBOOK_PATH, PLAYBOOK_PDF } from '../lib/booking'
 import { trackCalendarOpened } from '../lib/meta'
 import { prefillFromQuiz, type ReviewPrefill } from '../lib/veteran-review'
 import {
@@ -58,7 +58,7 @@ const FAQS = [
   },
   {
     q: 'When can I book?',
-    a: `${BOOKING_HOURS}, on Peter’s Google appointment schedule. Use the calendar on this page or open it in its own window.`,
+    a: `${BOOKING_HOURS}, on the Quinn Consulting booking calendar. Use the calendar on this page or open it in its own window.`,
   },
   {
     q: 'Will this page quote a private premium?',
@@ -165,8 +165,11 @@ export default function VeteransHome() {
               <a className={styles.button} href="#review">
                 Request my free coverage review
               </a>
+              <a className={styles.buttonSecondary} href={PLAYBOOK_PATH}>
+                Get the Veteran Family Playbook
+              </a>
               <a className={styles.buttonSecondary} href="#schedule">
-                Book a complimentary 30-minute call
+                Book a complimentary 30 minute call
               </a>
             </div>
             <p className={styles.fine}>{BOOKING_HOURS}. No obligation.</p>
@@ -208,6 +211,25 @@ export default function VeteransHome() {
           Not affiliated with or endorsed by the U.S. Department of Veterans Affairs or the U.S. government.
         </p>
       </div>
+
+      <section className={styles.playbookBand} aria-labelledby="playbook-title">
+        <div className={styles.playbookInner}>
+          <p className={styles.kicker}>Free 5 page guide</p>
+          <h2 id="playbook-title">The Veteran Family Playbook</h2>
+          <p className={styles.intro}>
+            SGLI, VGLI, and the 240 day cliff. How families use a policy while they are alive. The 2026
+            Arizona veteran free benefits checklist. Then two paths: protect your family, or join the team.
+          </p>
+          <div className={styles.actions}>
+            <a className={styles.button} href={PLAYBOOK_PATH}>
+              Open the playbook page
+            </a>
+            <a className={styles.buttonQuiet} href={PLAYBOOK_PDF}>
+              Download the PDF
+            </a>
+          </div>
+        </div>
+      </section>
 
       <VeteranGuide onRequest={requestReview} />
       <VeteranReviewForm prefill={prefill} />
@@ -399,8 +421,8 @@ export default function VeteransHome() {
           Choose a time that works.
         </h2>
         <p className={styles.note}>
-          {BOOKING_HOURS}. Thirty complimentary minutes. The button opens the schedule on its own. The
-          calendar below is the same appointment page, embedded here.
+          {BOOKING_HOURS}. Thirty complimentary minutes. The button opens the Quinn Consulting calendar
+          on its own. The calendar below is the same booking page, embedded here.
         </p>
 
         {call && (
@@ -474,6 +496,7 @@ export default function VeteransHome() {
             </a>
           </div>
           <div className={styles.legalLinks}>
+            <a href={PLAYBOOK_PATH}>Veteran Family Playbook</a>
             <a href="/privacy-policy">Privacy Policy</a>
             <a href="/terms-and-conditions">Terms &amp; Conditions</a>
           </div>

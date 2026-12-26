@@ -1,29 +1,32 @@
 'use client'
 
-import { BOOKING_HOURS } from '../lib/booking'
+import { useId } from 'react'
+import Script from 'next/script'
+import { BOOKING_URL } from '../lib/booking'
 import { trackCalendarOpened } from '../lib/meta'
 import styles from './BookingEmbed.module.css'
 
-// Desktop and mobile both get the embedded appointment page and a direct
-// link. The button is the reliable path when the iframe is slow or blank.
-export default function BookingEmbed({ url }: { url: string }) {
-  const embedUrl = new URL(url)
-  embedUrl.searchParams.set('gv', 'true')
+// Quinn Consulting GoHighLevel calendar. The resize script grows the iframe
+// to fit the widget. The button is the reliable path when the iframe is slow.
+export default function BookingEmbed({ url = BOOKING_URL }: { url?: string }) {
+  const frameId = `ghl-booking-${useId().replace(/:/g, '')}`
 
   return (
     <div className={styles.wrap}>
       <a className={styles.fallback} href={url} target="_blank" rel="noopener noreferrer" onClick={trackCalendarOpened}>
-        Open the scheduling page
+        Open calendar in new tab
       </a>
       <p className={styles.hours}>
-        {BOOKING_HOURS}. A complimentary 30-minute call. If the calendar below does not load, use the button.
+        Free 30 minute review or recruiting call. On a phone, tap a date to see times. If the calendar below does not load, use the button.
       </p>
       <iframe
-        src={embedUrl.toString()}
-        title="Book a 30-minute call with Peter Quinn, weekdays 3:30 to 7:00 PM MST"
+        id={frameId}
+        src={url}
+        title="Book a 30 minute call with Peter D. Quinn"
         className={styles.frame}
-        loading="lazy"
+        scrolling="no"
       />
+      <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="afterInteractive" />
     </div>
   )
 }
