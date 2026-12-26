@@ -24,7 +24,6 @@ export default function BookingEmbed({ url = BOOKING_URL }: { url?: string }) {
         src={url}
         title="Book a 30 minute call with Peter D. Quinn"
         className={styles.frame}
-        loading="lazy"
         scrolling="no"
       />
       <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="afterInteractive" />

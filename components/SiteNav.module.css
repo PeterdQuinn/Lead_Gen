@@ -93,30 +93,29 @@
   box-shadow: 0 0 0 6px #e7c68f;
 }
 @media (max-width: 720px) {
-  .forest.navigation { padding: 20px 16px 8px; gap: 14px; }
+  .forest.navigation { padding: 16px 16px 4px; gap: 12px; }
   .forest .navLinks {
     display: grid;
     grid-template-columns: 1fr 1fr;
     width: 100%;
-    gap: 10px;
+    gap: 8px;
   }
   .forest .navLinks a {
     justify-content: center;
-    min-height: 56px;
-    padding: 10px 8px;
+    min-height: 48px;
+    padding: 8px;
     border: 3px solid #e7c68f;
     border-radius: 8px;
     text-align: center;
   }
-  .forest .navLinks .playbook,
-  .forest .navLinks a:nth-child(4),
-  .forest .navLinks .book {
+  .forest .navLinks a:nth-child(4) {
     grid-column: 1 / -1;
     margin-left: 0;
   }
   .forest .navLinks .playbook,
   .forest .navLinks .book {
     border-color: #d8b985;
+    min-height: 52px;
   }
 }
 @media (min-width: 900px) {

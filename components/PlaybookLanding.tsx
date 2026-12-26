@@ -63,7 +63,7 @@ export default function PlaybookLanding() {
               </a>
             </div>
             <p className={styles.fine}>
-              The PDF opens right away. NPN 21677883. Call or text 480 781 8033.
+              The PDF opens right away. NPN 21677883. Call or text <span>480 781 8033</span>.
             </p>
           </div>
           <div className={styles.portrait}>
